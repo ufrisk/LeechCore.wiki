@@ -1,1 +1,51 @@
-Welcome to the LeechCore wiki!
+The LeechCore and LeechService Wiki and Guide
+=============================================
+
+Welcome to the Wiki and Guide for the LeechCore library and the LeechService remote memory acquisition service! In addition to this guide please check out the project [README](https://github.com/ufrisk/LeechCore) for general information.
+
+For individual guide items please have a look at the sidebar to the right.
+
+The LeechCore library is a physical memory acquisition library used by other applications such as [The Memory Process File System](https://github.com/ufrisk/MemProcFS). The LeechCore library exists for Windows as a `.dll` and for Linux as a `.so`. Some features such as the remote connection capability as well as the DumpIt/WinPMEM/Hyper-V Saved State functionality only exists in the Windows version of the library - while other functionality such as File/USB3380/FPGA/iLO exists in both versions of the library.
+
+The LeechCore library does not exist as a stand-alone component. The LeechCore is only meant to be included in other applications. The supported devices and their connection options are however documented in this wiki.
+
+The LeechService Remote Acquisition Service:
+============================================
+
+A separate [LeechService](https://github.com/ufrisk/LeechCore/wiki/LeechService) application exists for Windows.
+
+The service exposes the LeechCore library API via a remote RPC connection secured by mutually authenticated Kerberos (if running in an Active Directory environment). It is also possible to optionally run the LeechService in an insecure unauthenticated mode.
+
+Start the LeechService in either interactive mode or in service mode to allow for remote users of the LeechCore library to connect to the LeechService and use any of the supported memory acquisition methods transparently and remotely.
+
+Components using the LeechCore library - such as The Memory Process File System is working fairly well even over low-bandwidth high-latency (up to 100ms).
+
+Memory Acquisition Methods:
+===========================
+**Software based memory acquisition methods:**
+
+Please find a summary of the supported software based memory acquisition methods listed below. Please note that the LeechService only provides a network connection to a remote LeechCore library. It's possible to use both hardware and software based memory acquisition once connected.
+
+| Device                     | Type             | Volatile | Write | Linux Support |
+| -------------------------- | ---------------- | -------- | ----- | ------------- |
+| [RAW physical memory dump](https://github.com/ufrisk/LeechCore/wiki/Device_File)         | File             | No  | No  | Yes |
+| [Full Microsoft Crash Dump](https://github.com/ufrisk/LeechCore/wiki/Device_File)        | File             | No  | No  | Yes |
+| [Hyper-V Saved State](https://github.com/ufrisk/LeechCore/wiki/Device_HyperV_SavedState) | File             | No  | No  | No  |
+| [TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)           | CVE-2018-1038    | Yes | Yes | No  |
+| [DumpIt /LIVEKD](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)                 | Live&nbsp;Memory | Yes | No  | No  |
+| [WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)                       | Live&nbsp;Memory | Yes | No  | No  |
+| [LeechService*](https://github.com/ufrisk/LeechCore/wiki/Device_Remote)                  | Remote           |     | | No  |
+
+**Hardware based memory acquisition methods:**
+
+Please find a summary of the supported hardware based memory acquisition methods listed below. All hardware based memory acquisition methods are supported on both Windows and Linux. The FPGA based methods however sports a slight performance penalty on Linux and will max out at approx: 90MB/s compared to 150MB/s on Windows.
+
+| Device                                    | Type | Interface | Speed | 64-bit memory access | PCIe TLP access |
+| ------------------------------------------------------------ | ------- | ---- | ------- | ----------------- | --- |
+| [AC701/FT601](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)    | FPGA    | USB3 | 150MB/s | Yes | Yes |
+| [PCIeScreamer](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)   | FPGA    | USB3 | 100MB/s | Yes | Yes |
+| [SP605/FT601](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)    | FPGA    | USB3 |  75MB/s | Yes | Yes |
+| [SP605/TCP](https://github.com/ufrisk/LeechCore/wiki/Device_SP605TCP)  | FPGA  | TCP/IP | 100kB/s | Yes | Yes |
+| [USB3380-EVB](https://github.com/ufrisk/LeechCore/wiki/Device_USB3380) | USB3380 | USB3 | 150MB/s | No  | No  |
+| [PP3380](https://github.com/ufrisk/LeechCore/wiki/Device_USB3380)      | USB3380 | USB3 | 150MB/s | No  | No  |
+| [DMA patched HP iLO](https://github.com/ufrisk/LeechCore/wiki/Device_RawTCP) | TCP/IP | TCP | 1MB/s  | Yes | No  |
