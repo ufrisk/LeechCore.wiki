@@ -1,6 +1,6 @@
 ## Memory Acquisition Method: WinPMEM
 
-The LeechCore library supports reading live memory by using the Rekall WinPMEM driver.
+The LeechCore library supports reading live memory by using the WinPMEM driver.
 
 Facts in short:
  - Is supported on **64-bit Windows**.
@@ -8,16 +8,14 @@ Facts in short:
  - Acquired memory is assumed to be **volatile**.
  - Have additional requirements.
 
-The LeechCore process must be started as elevated administrator in order to load the Rekall WinPMEM memory acquisition driver into the kernel. The driver itself must also be accessible.
-
-Please note that Rekall WinPMEM may blue-screen your computer if running a recent Windows 10 versions with Hyper-V or virtualization functionality enabled. If possible, the Comae DumpIt memory acquisition method is preferred due to stability reasons. 
+The LeechCore process must be started as elevated administrator in order to load the WinPMEM memory acquisition driver into the kernel. The driver itself must also be accessible.
 
 ***
 
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. If the required driver _winpmem_x64.sys_ exists in the same folder as the LeechCore please specify the string as `pmem`. If the required driver exists elsewhere specify it as `pmem://<path_to_driver\winpmem_x64.sys`.
+Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. If one of the required drivers _att_winpmem_64.sys / winpmem_64.sys / winpmem_x64.sys_ exists in the same folder as the LeechCore please specify the string as `pmem`. If the required driver exists elsewhere specify it as `pmem://<path_to_driver\winpmem_64.sys`.
 
 **Memory Process File System:**
 
@@ -27,12 +25,12 @@ Examples:
 
 `-device pmem`
 
-`-device "pmem://C:\Program Files\Rekall\resources\WinPmem\winpmem_x64.sys"`
+`-device "pmem://C:\Temp\c-aff4\tools\pmem\resources\winpmem\att_winpmem_64.sys"`
 
 ***
 
 ### Requirements:
 
-Depends on the `winpmem_x64.sys` driver. Please download and install the latest version of [Rekall](https://github.com/google/rekall/releases) and copy the signed driver file from the folder: `C:\Program Files\Rekall\resources\WinPmem\`
+Depends on the pmem driver - either of the files: `att_winpmem_64.sys` or `winpmem_64.sys` or `winpmem_x64.sys`. Please download winpmem from the [c-aff4](https://github.com/Velocidex/c-aff4) Github repo. Copy the [signed driver file](https://github.com/Velocidex/c-aff4/blob/master/tools/pmem/resources/winpmem/att_winpmem_64.sys) from the sub-folder [tools/pmem/resources/winpmem](https://github.com/Velocidex/c-aff4/tree/master/tools/pmem/resources/winpmem).
 
-The driver file must be placed on a local fixed driver - such as c: in order for it to be able to be used.
+The driver file must be placed on a local fixed driver - such as `c:` in order for it to be able to be used.
