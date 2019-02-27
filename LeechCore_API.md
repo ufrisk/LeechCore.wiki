@@ -97,8 +97,8 @@ BOOL LeechCore_CommandData(
     _In_ ULONG64 fOption,
     _In_reads_(cbDataIn) PBYTE pbDataIn,
     _In_ DWORD cbDataIn,
-    _Out_writes_(cbDataOut) PBYTE pbDataOut,
+    _Out_writes_opt_(cbDataOut) PBYTE pbDataOut,
     _In_ DWORD cbDataOut,
-    _Out_ PDWORD pcbDataOut
+    _Out_opt_ PDWORD pcbDataOut
 );
 ```
