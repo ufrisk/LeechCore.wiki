@@ -1,30 +1,32 @@
-The LeechCore and LeechService Wiki and Guide
+The LeechCore and LeechAgent Wiki and Guide
 =============================================
 
-Welcome to the Wiki and Guide for the LeechCore library and the LeechService remote memory acquisition service! In addition to this guide please check out the project [README](https://github.com/ufrisk/LeechCore) for general information.
+Welcome to the Wiki and Guide for the LeechCore library and the LeechAgent remote memory acquisition and analysis agent! In addition to this guide please check out the project [README](https://github.com/ufrisk/LeechCore) for general information.
 
 For individual guide items please have a look at the sidebar to the right.
 
-The LeechCore library is a physical memory acquisition library used by other applications such as [The Memory Process File System](https://github.com/ufrisk/MemProcFS). The LeechCore library exists for Windows as a `.dll` and for Linux as a `.so`. Some features such as the remote connection capability as well as the DumpIt/WinPMEM/Hyper-V Saved State functionality only exists in the Windows version of the library - while other functionality such as File/USB3380/FPGA/iLO exists in both versions of the library.
+The LeechCore library is a physical memory acquisition library used by other applications such as [PCILeech](https://github.com/ufrisk/pcileech) and [MemProcFS](https://github.com/ufrisk/MemProcFS). The LeechCore library exists for Windows as a `.dll` and for Linux as a `.so`. Some features such as the remote connection capability as well as the DumpIt/WinPMEM/Hyper-V Saved State functionality only exists in the Windows version of the library - while other functionality such as File/USB3380/FPGA/iLO exists in both versions of the library.
 
 The LeechCore library does not exist as a stand-alone component. The LeechCore is only meant to be included in other applications. The supported devices and their connection options are however documented in this wiki.
 
-The LeechService Remote Acquisition Service:
-============================================
+The LeechAgent Remote Acquisition and Analysis Agent:
+=====================================================
 
-A separate [LeechService](https://github.com/ufrisk/LeechCore/wiki/LeechService) application exists for Windows.
+A separate [LeechAgent](https://github.com/ufrisk/LeechCore/wiki/LeechAgent) application exists for Windows.
 
-The service exposes the LeechCore library API via a remote RPC connection secured by mutually authenticated Kerberos (if running in an Active Directory environment). It is also possible to optionally run the LeechService in an insecure unauthenticated mode.
+The LeechAgent service exposes the LeechCore library API via a remote RPC connection secured by mutually authenticated Kerberos (if running in an Active Directory environment). It is also possible to optionally run the LeechAgent in an insecure unauthenticated mode.
 
-Start the LeechService in either interactive mode or in service mode to allow for remote users of the LeechCore library to connect to the LeechService and use any of the supported memory acquisition methods transparently and remotely.
+Start the LeechAgent in either interactive mode or in service mode to allow for remote users of the LeechCore library to connect to the LeechAgent and use any of the supported memory acquisition methods transparently and remotely.
 
 Components using the LeechCore library - such as The Memory Process File System is working fairly well even over low-bandwidth high-latency (up to 100ms).
+
+Submit remote memory analysis jobs to the LeechAgent; in the form of python scripts using the MemProcFS API to the remote LeechAgent for processing. This is ideal for complicated processing intense tasks, or tasks that should run on a large number of hosts in parallel. This approach works extremely well even over low-bandwidth high-latency connections.
 
 Memory Acquisition Methods:
 ===========================
 **Software based memory acquisition methods:**
 
-Please find a summary of the supported software based memory acquisition methods listed below. Please note that the LeechService only provides a network connection to a remote LeechCore library. It's possible to use both hardware and software based memory acquisition once connected.
+Please find a summary of the supported software based memory acquisition methods listed below. Please note that the LeechAgent only provides a network connection to a remote LeechCore library. It's possible to use both hardware and software based memory acquisition once connected.
 
 | Device                     | Type             | Volatile | Write | Linux Support |
 | -------------------------- | ---------------- | -------- | ----- | ------------- |
@@ -34,7 +36,7 @@ Please find a summary of the supported software based memory acquisition methods
 | [TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)           | CVE-2018-1038    | Yes | Yes | No  |
 | [DumpIt /LIVEKD](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)                 | Live&nbsp;Memory | Yes | No  | No  |
 | [WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)                       | Live&nbsp;Memory | Yes | No  | No  |
-| [LeechService*](https://github.com/ufrisk/LeechCore/wiki/Device_Remote)                  | Remote           |     | | No  |
+| [LeechAgent*](https://github.com/ufrisk/LeechCore/wiki/Device_Remote)                  | Remote           |     | | No  |
 
 **Hardware based memory acquisition methods:**
 

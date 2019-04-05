@@ -4,8 +4,9 @@
 ## **LeechCore**
 - [C/C++ API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API)
 
-## **LeechService**
-- [Instructions](https://github.com/ufrisk/LeechCore/wiki/LeechService)
+## **LeechAgent**
+- [Overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent)
+- [Installing](https://github.com/ufrisk/LeechCore/wiki/LeechAgent_Install)
 
 ## **Acquisition Methods**
 - [FILE](https://github.com/ufrisk/LeechCore/wiki/Device_File)
@@ -18,3 +19,4 @@
 - [TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)
 - [DumpIt](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)
 - [WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)
+

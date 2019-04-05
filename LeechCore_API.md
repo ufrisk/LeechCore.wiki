@@ -2,13 +2,13 @@
 
 All functionality in the LeechCore library is exported in a C/C++ API for use by developers. The header file is named: `leechcore.h` which use `leechcore.dll` / `leechcore.lib` on Windows and `leechcore.so` on Linux.
 
-NB! Currently 64-bit versions of Windows and Linux are supported. The Windows version have support for full multi-threaded access while the Linux version of the library currently only support single threaded access.
+NB! Currently 64-bit Linux  and 32-bit and 64-bit versions of Windows are supported. The Windows version have support for full multi-threaded access while the Linux version of the library currently only support single threaded access.
 
 This wiki entry contains an overview of the LeechCore API. The complete documentation is found in `leechcore.h`
 
 ### Example:
 
-Examples how to use LeechCore may be found in the sources for [The Memory Process File System](https://github.com/ufrisk/MemProcFS) which makes use of the LeechCore library.
+Examples how to use LeechCore may be found in the sources for [PCILeech](https://github.com/ufrisk/PCILeech) and [MemProcFS](https://github.com/ufrisk/MemProcFS) which makes use of the LeechCore library.
 
 ### Initialize / Close:
 
@@ -57,13 +57,13 @@ DWORD LeechCore_ReadEx(
 
 BOOL LeechCore_Write(
     _In_ ULONG64 pa,
-    _In_ PBYTE pb,
+    _In_reads_(cb) PBYTE pb,
     _In_ DWORD cb
 );
 
 BOOL LeechCore_WriteEx(
     _In_ ULONG64 pa, 
-    _In_ PBYTE pb, 
+    _In_reads_(cb) PBYTE pb, 
     _In_ DWORD cb, 
     _In_ DWORD flags
 );
@@ -79,8 +79,8 @@ BOOL LeechCore_Probe(
 
 Sometimes it's necessary to query the underlying devices for device specific configuration settings - or even set configurations settings. This is possible to do with the functions below. Numeric options are most often queried and set via the `LeechCore_GetOption` and `LeechCore_SetOption` functions while more complex binary options are queried and set via the `LeechCore_CommandData` function.
 
-Options related to `LeechCore_GetOption` and `LeechCore_SetOption` are found in constants `LEECHCORE_OPT_*` in the `leechcore.h` header.
-Options related to `LeechCore_CommandData` are found in constants `LEECHCORE_COMMANDDATA_*` in the `leechcore.h` header. 
+Options related to `LeechCore_GetOption` and `LeechCore_SetOption` are found in defines `LEECHCORE_OPT_*` in the `leechcore.h` header.
+Options related to `LeechCore_CommandData` are found in defines `LEECHCORE_COMMANDDATA_*` in the `leechcore.h` header. 
 
 ```C
 BOOL LeechCore_GetOption(
@@ -99,6 +99,20 @@ BOOL LeechCore_CommandData(
     _In_ DWORD cbDataIn,
     _Out_writes_opt_(cbDataOut) PBYTE pbDataOut,
     _In_ DWORD cbDataOut,
+    _Out_opt_ PDWORD pcbDataOut
+);
+```
+
+### LeechAgent:
+
+When connected to a remote LeechAgent it is possible to communicate with the remote agent using the AgentCommand API below. Commands related to `LeechCore_AgentCommand` is found in defines `LEECHCORE_AGENTCOMMAND_*` in the `leechcore.h` header.
+```C
+BOOL LeechCore_AgentCommand(
+    _In_ ULONG64 fCommand,
+    _In_ ULONG64 fDataIn,
+    _In_reads_(cbDataIn) PBYTE pbDataIn,
+    _In_ DWORD cbDataIn,
+    _Out_writes_opt_(*pcbDataOut) PBYTE *ppbDataOut,
     _Out_opt_ PDWORD pcbDataOut
 );
 ```

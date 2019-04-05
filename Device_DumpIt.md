@@ -3,7 +3,7 @@
 The LeechCore library supports reading live memory by using Comae DumpIt.
 
 Facts in short:
- - Is supported on **64-bit Windows**.
+ - Is supported on **32-bit and 64-bit Windows**.
  - Acquires memory in **read-only** mode.
  - Acquired memory is assumed to be **volatile**.
  - Have additional requirements.
