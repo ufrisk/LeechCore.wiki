@@ -15,7 +15,7 @@ Facts in short:
 
 Please specify the acquisition device type (and optionally speed configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The speed configuration options should ideally never be used and only exists for debugging purposes. Examples:
 `FPGA`
-`FPGA://<read_delay_uS>[:<write_delay_uS>[:<probe_delay_uS>]]`.
+`FPGA://<pcie_gen_1_or_2>:[<read_delay_uS>[:<write_delay_uS>[:<probe_delay_uS>]]]`.
 
 **Memory Process File System:**
 
@@ -25,9 +25,9 @@ Examples:
 
 `-device FPGA`
 
-`-device FPGA://300`
+`-device FPGA://2:300`
 
-`-device FPGA://300:300:300`
+`-device FPGA://1:300:300:300`
 
 ***
 
