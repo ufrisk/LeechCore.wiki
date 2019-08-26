@@ -35,4 +35,4 @@ Examples:
 
 Requires the FPGA hardware which is connected to the target computer over PCIe and to the analysis computer over USB. 
 
-Also requires the FTDI FTD3XX.dll library to be placed alongside LeechCore (Windows) or a Kernel Driver (Linux). For more information please check out the [PCILeech](https://github.com/ufrisk/pcileech) and [PCILeech FPGA](https://github.com/ufrisk/pcileech-fpga) projects.
+Also requires the FTDI FTD3XX.dll library to be placed alongside LeechCore (Windows) or libusb (Linux). For more information please check out the [PCILeech](https://github.com/ufrisk/pcileech) and [PCILeech FPGA](https://github.com/ufrisk/pcileech-fpga) projects.
