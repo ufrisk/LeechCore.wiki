@@ -1,9 +1,6 @@
 ## **Overview**
 - [Home](https://github.com/ufrisk/LeechCore/wiki)
 
-## **LeechCore**
-- [C/C++ API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API)
-
 ## **LeechAgent**
 - [Overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent)
 - [Installing](https://github.com/ufrisk/LeechCore/wiki/LeechAgent_Install)
@@ -20,3 +17,6 @@
 - [DumpIt](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)
 - [WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)
 
+## **Development**
+- [C/C++ API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API)
+- [Building](https://github.com/ufrisk/LeechCore/wiki/Dev_Building)
