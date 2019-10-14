@@ -15,7 +15,7 @@ Facts in short:
 
 Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Example: `totalmeltdown`.
 
-**Memory Process File System:**
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option.
 

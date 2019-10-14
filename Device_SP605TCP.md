@@ -17,7 +17,7 @@ Please specify the acquisition device type, the remote IP and optionally the rem
 `SP605TCP://<remote-host>`
 `SP605TCP://<remote-host>:<remote-port>`
 
-**Memory Process File System:**
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option.
 

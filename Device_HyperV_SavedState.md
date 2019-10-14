@@ -13,9 +13,11 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type and the path to the save file in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Example: `HvSavedState://<path_to_savefile\savefile.vmrs`.
+Please specify the acquisition device type and the path to the save file in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`.
 
-**Memory Process File System:**
+Example: `HvSavedState://<path_to_savefile\savefile.vmrs`.
+
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option.
 

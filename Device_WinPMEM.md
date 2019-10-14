@@ -17,7 +17,7 @@ The LeechCore process must be started as elevated administrator in order to load
 
 Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. If one of the required drivers _att_winpmem_64.sys / winpmem_64.sys / winpmem_x64.sys_ (for 64-bit systems or corresponding driver for 32-bit systems) exists in the same folder as the LeechCore please specify the string as `pmem`. If the required driver exists elsewhere specify it as `pmem://<path_to_driver\winpmem_64.sys`.
 
-**Memory Process File System:**
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option.
 

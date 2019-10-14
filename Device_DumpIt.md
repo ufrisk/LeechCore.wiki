@@ -17,7 +17,7 @@ The LeechCore process must be started from DumpIt in elevated administrator mode
 
 Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The acquisition device type is `dumpit`.
 
-**Memory Process File System:**
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option or start from DumpIt directly
 

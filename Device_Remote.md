@@ -25,7 +25,7 @@ For more information check out this recent [blog entry](https://blog.frizk.net/2
 
 Please specify the file name in `LEECHCORE_CONFIG.szRemote` when calling `LeechCore_Open`. Please note that `LEECHCORE_CONFIG.szDevice` should also be specified. The format for `LEECHCORE_CONFIG.szRemote`is `rpc://<spn>:<host>` where `spn` denotes the kerberos service principal name SPN of the user running the remote LeechService (or `insecure`).
 
-**PCILeech and the Memory Process File System (MemProcFS):**
+**PCILeech / MemProcFS:**
 
 Please specify the file name in the `-remote` option.
 

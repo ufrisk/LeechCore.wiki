@@ -17,7 +17,7 @@ Please specify the acquisition device type (and optionally speed configuration o
 `FPGA`
 `FPGA://<pcie_gen_1_or_2>:[<read_delay_uS>[:<write_delay_uS>[:<probe_delay_uS>]]]`.
 
-**Memory Process File System:**
+**PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option.
 
@@ -37,4 +37,4 @@ Requires the FPGA hardware which is connected to the target computer over PCIe a
 
 <b>Windows:</b> FTDI drivers have to be installed if FPGA is used on Windows. Download the 64-bit [`FTD3XX.dll`](http://www.ftdichip.com/Drivers/D3XX/FTD3XXLibrary_v1.2.0.6.zip) from FTDI and place it alongside `leechcore.dll`. 
 
-<b>Linux:</b> Requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required).
+<b>Linux:</b> Requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required) alternatively a [Kernel Driver](https://github.com/lambdaconcept/ft60x_driver) provided by LambdaConcept. LeechCore will automatically attempt to locate the kernel driver before using libusb.
