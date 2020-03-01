@@ -18,9 +18,15 @@ Facts in short:
 
 Please specify the acquisition device type (and optionally speed configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The IPv4 address is mandatory.
 
-Syntax: `RAWUDP://<ipv4-address>:[<pcie_gen_1_or_2>]`
+Syntax: `RAWUDP://<comma_separated_list_of_options>`
 
-Example: `RAWUDP://192.168.0.222`
+Example: `RAWUDP://ip=192.168.0.222`
+
+**Options:
+
+`ip=` The IPv4 address or host name to connect to.
+
+(please see [FPGA device](https://github.com/ufrisk/LeechCore-dev/wiki/Device_FPGA) for additional options).
 
 **PCILeech / MemProcFS:**
 
@@ -28,9 +34,9 @@ Please specify the device type in the `-device` option.
 
 Examples:
 
-`-device RAWUDP://192.168.0.222`
+`-device RAWUDP://ip=192.168.0.222`
 
-`-device RAWUDP://192.168.0.222:1`
+`-device RAWUDP://ip=192.168.0.222:1`
 
 ***
 

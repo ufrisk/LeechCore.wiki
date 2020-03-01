@@ -13,9 +13,28 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type (and optionally speed configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The speed configuration options should ideally never be used and only exists for debugging purposes. Examples:
+Please specify the acquisition device type (and optionally additional configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Most configuration options should ideally never be used and only exists for debugging purposes. Examples:
 `FPGA`
-`FPGA://<pcie_gen_1_or_2>:[<read_delay_uS>[:<write_delay_uS>[:<probe_delay_uS>]]]`.
+`FPGA://pciegen=1,tmread=500,tmwrite=200,deviceindex=2`.
+
+**Options:**
+
+`pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
+
+`tmread=` Read delay in uS (default depends on FPGA device).
+
+`tmwrite=` Write delay in uS (default depends on FPGA device).
+
+`tmprobe=` Probe delay in uS (default depends on FPGA device).
+
+`algo=` read algorithm: 1 (normal) or 2 (tiny).
+
+`readsize=` max chunk read size in bytes, multiple of page (default depends on FPGA device).
+
+`readretry=` number of read retries on read fail.
+
+`deviceindex=` device index to open (if multiple devices exist on system).
+
 
 **PCILeech / MemProcFS:**
 
@@ -25,9 +44,9 @@ Examples:
 
 `-device FPGA`
 
-`-device FPGA://2:300`
+`-device FPGA://pciegen=2,tmread=300`
 
-`-device FPGA://1:300:300:300`
+`-device FPGA://pciegen=1,tmread=300,tmwrite=300,tmprobe=300`
 
 ***
 
