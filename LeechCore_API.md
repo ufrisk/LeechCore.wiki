@@ -2,9 +2,9 @@
 
 All functionality in the LeechCore library is exported in a C/C++ API for use by developers. The header file is named: `leechcore.h` which use `leechcore.dll` / `leechcore.lib` on Windows and `leechcore.so` on Linux.
 
-NB! Currently 64-bit Linux  and 32-bit and 64-bit versions of Windows are supported. The Windows version have support for full multi-threaded access while the Linux version of the library currently only support single threaded access.
+NB! Currently 64-bit Linux and 32-bit and 64-bit versions of Windows are supported. The Windows version may have somewhat better performance than Linux for select memory acquisition methods - such as FPGA DMA.
 
-This wiki entry contains an overview of the LeechCore API. The complete documentation is found in `leechcore.h`
+This wiki entry contains an overview of the LeechCore API. The complete documentation is found in `leechcore.h` If developing a plugin device for LeechCore please also see `leechcore_device.h` (not documented in this guide).
 
 ### Example:
 
