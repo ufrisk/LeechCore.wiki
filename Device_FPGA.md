@@ -13,7 +13,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type (and optionally additional configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Most configuration options should ideally never be used and only exists for debugging purposes. Examples:
+Please specify the acquisition device type (and optionally additional configuration options) `LC_CONFIG.szDevice` when calling `LcCreate`. Most configuration options should ideally never be used and only exists for debugging purposes. Examples:
 `FPGA`
 `FPGA://pciegen=1,tmread=500,tmwrite=200,deviceindex=2`.
 
