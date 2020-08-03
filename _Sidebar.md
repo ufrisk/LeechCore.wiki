@@ -16,6 +16,7 @@
 - **[Hyper-V Saved State](https://github.com/ufrisk/LeechCore/wiki/Device_HyperV_SavedState)**
 - **[TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)**
 - **[DumpIt](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)**
+- **[LiveKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveKd)**
 - **[WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)**
 
 ## **Development**

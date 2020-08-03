@@ -23,7 +23,7 @@ For more information check out this recent [blog entry](https://blog.frizk.net/2
 ### Connection string:
 **LeechCore API:**
 
-Please specify the file name in `LEECHCORE_CONFIG.szRemote` when calling `LeechCore_Open`. Please note that `LEECHCORE_CONFIG.szDevice` should also be specified. The format for `LEECHCORE_CONFIG.szRemote`is `rpc://<spn>:<host>` where `spn` denotes the kerberos service principal name SPN of the user running the remote LeechService (or `insecure`).
+Please specify the file name in `LC_CONFIG.szRemote` when calling `LcCreate`. Please note that `LC_CONFIG.szDevice` should also be specified. The format for `LC_CONFIG.szRemote`is `rpc://<spn>:<host>` where `spn` denotes the kerberos service principal name SPN of the user running the remote LeechAgent (or `insecure`).
 
 **PCILeech / MemProcFS:**
 

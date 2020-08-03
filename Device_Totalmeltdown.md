@@ -13,7 +13,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Example: `totalmeltdown`.
+Please specify the acquisition device type in `LC_CONFIG.szDevice` when calling `LcCreate`. Example: `totalmeltdown`.
 
 **PCILeech / MemProcFS:**
 

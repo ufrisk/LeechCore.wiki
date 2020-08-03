@@ -15,7 +15,7 @@ The LeechCore process must be started as elevated administrator in order to load
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. If one of the required drivers _att_winpmem_64.sys / winpmem_64.sys / winpmem_x64.sys_ (for 64-bit systems or corresponding driver for 32-bit systems) exists in the same folder as the LeechCore please specify the string as `pmem`. If the required driver exists elsewhere specify it as `pmem://<path_to_driver\winpmem_64.sys`.
+Please specify the acquisition device type in `LC_CONFIG.szDevice` when calling `LcCreate`. If one of the required drivers _att_winpmem_64.sys / winpmem_64.sys / winpmem_x64.sys_ (for 64-bit systems or corresponding driver for 32-bit systems) exists in the same folder as the LeechCore please specify the string as `pmem`. If the required driver exists elsewhere specify it as `pmem://<path_to_driver\winpmem_64.sys`.
 
 **PCILeech / MemProcFS:**
 
@@ -33,4 +33,4 @@ Examples:
 
 Depends on the pmem driver - either of the files: `att_winpmem_64.sys` or `winpmem_64.sys` or `winpmem_x64.sys` (or corresponding 32-bit versions if required). Please download winpmem from the [c-aff4](https://github.com/Velocidex/c-aff4) Github repo. Copy the [signed driver file](https://github.com/Velocidex/c-aff4/blob/master/tools/pmem/resources/winpmem/att_winpmem_64.sys) from the sub-folder [tools/pmem/resources/winpmem](https://github.com/Velocidex/c-aff4/tree/master/tools/pmem/resources/winpmem).
 
-The driver file must be placed on a local fixed driver - such as `c:` in order for it to be able to be used.
+The driver file must be placed on a local fixed driver - such as `C:` in order for it to be able to be used.

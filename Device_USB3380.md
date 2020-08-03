@@ -15,7 +15,7 @@ The USB3380 is only able to acquire memory below 4GB due to a 32-bit addressing 
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type (and optionally the USB2 option to downgrade speed) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Examples: `USB3380` or `USB3380://USB2`.
+Please specify the acquisition device type (and optionally the USB2 option to downgrade speed) `LC_CONFIG.szDevice` when calling `LcCreate`. Examples: `USB3380` or `USB3380://USB=2`.
 
 **PCILeech / MemProcFS:**
 
@@ -25,7 +25,7 @@ Examples:
 
 `-device USB3380`
 
-`-device USB3380://USB2`
+`-device USB3380://USB=2`
 
 ***
 

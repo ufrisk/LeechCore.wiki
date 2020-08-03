@@ -13,7 +13,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type and the path to the save file in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`.
+Please specify the acquisition device type and the path to the save file in `LC_CONFIG.szDevice` when calling `LcCreate`.
 
 Example: `HvSavedState://<path_to_savefile\savefile.vmrs`.
 
@@ -29,4 +29,6 @@ Example:
 
 ### Requirements:
 
-Depends on the `vmsavedstatedumpprovider.dll` library. It must be placed in the same folder as the LeechCore. The library exists in the most recent Windows SDK and is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.17763.0\x64\vmsavedstatedumpprovider.dll`.
+Requires the external plugin leechcore_device_hvsavedstate from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_device_hvsavedstate.dll` alongside `leechcore.dll`. This plugin is pre-packaged together with the binary release distribution of LeechCore.
+
+Also depends on the `vmsavedstatedumpprovider.dll` library. It must be placed in the same folder as the LeechCore. The library exists in the most recent Windows SDK and is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.<buildnr>.0\x64\vmsavedstatedumpprovider.dll`.

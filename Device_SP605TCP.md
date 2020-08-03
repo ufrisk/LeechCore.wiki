@@ -13,7 +13,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type, the remote IP and optionally the remote port `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Examples:
+Please specify the acquisition device type, the remote IP and optionally the remote port `LC_CONFIG.szDevice` when calling `LcCreate`. Examples:
 `SP605TCP://<remote-host>`
 `SP605TCP://<remote-host>:<remote-port>`
 
@@ -32,3 +32,5 @@ Examples:
 ### Requirements:
 
 Requires a SP605 board flashed with the bitstream by [@d_olex](https://twitter.com/d_olex) as described in the following [README and Github project](https://github.com/Cr4sh/s6_pcie_microblaze).
+
+Requires the external plugin leechcore_device_sp605tcp from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_device_sp605tcp.[so|dll]` alongside `leechcore.[so|dll]`. This plugin is pre-packaged together with the binary release distribution of LeechCore.

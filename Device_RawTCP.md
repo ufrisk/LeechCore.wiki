@@ -13,7 +13,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type, the remote IP and optionally the remote port `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Examples:
+Please specify the acquisition device type, the remote IP and optionally the remote port `LC_CONFIG.szDevice` when calling `LcCreate`. Examples:
 `RawTCP://<remote-host>`
 `RawTCP://<remote-host>:<remote-port>`
 
@@ -32,3 +32,5 @@ Examples:
 ### Requirements:
 
 Requires a compromised iLO as described in the [blog entry by Synacktiv](https://www.synacktiv.com/posts/exploit/using-your-bmc-as-a-dma-device-plugging-pcileech-to-hpe-ilo-4.html).
+
+Requires the external plugin leechcore_device_rawtcp from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_device_rawtcp.[so|dll]` alongside `leechcore.[so|dll]`. This plugin is pre-packaged together with the binary release distribution of LeechCore.

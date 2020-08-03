@@ -23,7 +23,7 @@ VMware note: Please copy both the .vmem and .vmss/.vmsn files. In some cases the
 ### Connection string:
 **LeechCore API:**
 
-Please specify the file name in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open` If a dump file have the same name as another device it's also possible to set the file name on the format `file://<file_name>`.
+Please specify the file name in `LC_CONFIG.szDevice` when calling `LcCreate` If a dump file have the same name as another device it's also possible to set the file name on the format `file://<file_name>`.
 
 **PCILeech / MemProcFS:**
 

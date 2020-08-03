@@ -15,7 +15,7 @@ The LeechCore process must be started from DumpIt in elevated administrator mode
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type in `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The acquisition device type is `dumpit`.
+Please specify the acquisition device type in `LC_CONFIG.szDevice` when calling `LcCreate`. The acquisition device type is `dumpit`.
 
 **PCILeech / MemProcFS:**
 

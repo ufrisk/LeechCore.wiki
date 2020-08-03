@@ -16,7 +16,7 @@ Facts in short:
 ### Connection string:
 **LeechCore API:**
 
-Please specify the acquisition device type (and optionally speed configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. The IPv4 address is mandatory.
+Please specify the acquisition device type (and optionally speed configuration options) `LC_CONFIG.szDevice` when calling `LcCreate`. The IPv4 address is mandatory.
 
 Syntax: `RAWUDP://<comma_separated_list_of_options>`
 
@@ -35,8 +35,6 @@ Please specify the device type in the `-device` option.
 Examples:
 
 `-device RAWUDP://ip=192.168.0.222`
-
-`-device RAWUDP://ip=192.168.0.222:1`
 
 ***
 
