@@ -23,6 +23,11 @@ HANDLE LcCreate(
     _Inout_ PLC_CONFIG pLcCreateConfig
 );
 
+HANDLE LcCreateEx(
+    _Inout_ PLC_CONFIG pLcCreateConfig,
+    _Out_opt_ PPLC_CONFIG_ERRORINFO ppLcCreateErrorInfo
+);
+
 VOID LcClose(
     _In_opt_ _Post_ptr_invalid_ HANDLE hLC
 );
