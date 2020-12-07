@@ -6,6 +6,7 @@ Facts in short:
  - Is supported on **32-bit and 64-bit Windows**.
  - Acquires memory in **read-only** mode.
  - Acquired memory is assumed to be **volatile**.
+ - May currently [not work](https://github.com/Velocidex/c-aff4/issues/144) in Windows 10 release 20.04 or later.
  - Have additional requirements.
 
 The LeechCore process must be started as elevated administrator in order to load the WinPMEM memory acquisition driver into the kernel. The driver itself must also be accessible.
