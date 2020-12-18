@@ -57,8 +57,7 @@ Please note that the slow copying speed (179MB/s) in the below example is relate
 Thanks to Arthur Khudyaev - [@gerhart_x](https://twitter.com/gerhart_x) for making this possible.
 LiveCloudKd: https://github.com/gerhart01/LiveCloudKd
 
-LiveCloudKd is currently in beta stage. While very stable on various Hyper-V hosts, such as Windows Server 2019 no commitments are made about LiveCloudKd being production quality as of yet.
+While very stable on various Hyper-V hosts, such as Windows Server 2019 no commitments are made about LiveCloudKd being production quality as of yet.
 
 LiveCloudKd is supported by LeechCore/PCILeech/MemProcFS an external plugin and is not directly related LeechCore/PCILeech/MemProcFS.
 
-LiveCloudKd currently supports analysis of one Hyper-V guest at a given time. Possible future additions may include support for simultaneous analysis of multiple Guest VMs.

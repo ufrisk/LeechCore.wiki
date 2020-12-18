@@ -21,6 +21,8 @@ Please specify the acquisition device type (and optionally additional configurat
 
 `pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
 
+`pcienotconnected=` PCIe connection requirement: 0 = PCIe connection required (default); 1 = PCIe connection not required.
+
 `devindex=` device index to open (if multiple devices exist on system).
 <br>The devindex parameter is only supported on Windows. It's ignored on Linux.
 
