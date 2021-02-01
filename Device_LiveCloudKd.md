@@ -4,7 +4,7 @@ The LeechCore library with LiveCoudKd additions supports reading **live Hyper-V 
 
 Facts in short:
  - Is supported on 64-bit Windows Hyper-V host.
- - Acquires memory in **read-only** mode.
+ - Acquires memory in **read/write** mode.
  - Acquired memory is assumed to be **volatile**.
  - Have additional requirements (separate download).
  - Externally contributed plugin by Arthur Khudyaev - [@gerhart_x](https://twitter.com/gerhart_x).
@@ -57,7 +57,7 @@ Please note that the slow copying speed (179MB/s) in the below example is relate
 Thanks to Arthur Khudyaev - [@gerhart_x](https://twitter.com/gerhart_x) for making this possible.
 LiveCloudKd: https://github.com/gerhart01/LiveCloudKd
 
-While very stable on various Hyper-V hosts, such as Windows Server 2019 no commitments are made about LiveCloudKd being production quality as of yet.
+LiveCloudKd is stable and well tested on various Hyper-V hosts, such as Windows Server 2019.
 
 LiveCloudKd is supported by LeechCore/PCILeech/MemProcFS an external plugin and is not directly related LeechCore/PCILeech/MemProcFS.
 
