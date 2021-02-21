@@ -14,8 +14,22 @@ To install LeechCore for Python please run:
 
 If successful, LeechCore should now be installed and possible to use. If doing DMA attacks using an FPGA on Linux permissions may have to be relaxed on some /dev/ devices (please see the [FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA) guide section) or be run as root. On 64-bit Windows 10 it should just work.
 
-## Example Initialize:
+## Minimal Example:
 
+```Python
+import leechcorepyc
+
+# Initialize using FPGA hardware device for DMA memory acquisition:
+x = leechcorepyc.LeechCore('fpga')
+# Read 0x10 bytes from physical address 0x1000 using DMA:
+b = x.read(0x1000, 0x10)
+print(b) # -> b'\xe9M\x06\x00\x01\x00\x00\x00\x01\x00\x00\x00?\x00\x18\x10'
+
+```
+
+
+## Example Initialize:
+The examples below show how it's possible to initialize LeechCore in different ways. Each initialization example should be run individually and not at the same time.
 ```Python
 # 1. Initialize using FPGA hardware device for DMA memory acquisition (Intel):
 x = leechcorepyc.LeechCore('fpga')
