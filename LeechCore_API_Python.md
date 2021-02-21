@@ -6,7 +6,7 @@ The Python PIP package is a native CPython C Extension and are only available fo
 
 If using the Python API outside the Python PIP package please note that python may have to be started from the same folder as `leechcorepyc.pyd` (Windows) or `leechcorepyc.so` (Linux).
 
-### Installing:
+## Installing:
 
 To install LeechCore for Python please run:
 
@@ -14,7 +14,33 @@ To install LeechCore for Python please run:
 
 If successful, LeechCore should now be installed and possible to use. If doing DMA attacks using an FPGA on Linux permissions may have to be relaxed on some /dev/ devices (please see the [FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA) guide section) or be run as root. On 64-bit Windows 10 it should just work.
 
-### Example:
+## Example Initialize:
+
+```Python
+# 1. Initialize using FPGA hardware device for DMA memory acquisition (Intel):
+x = leechcorepyc.LeechCore('fpga')
+
+
+# 2. Initialize using FPGA hardware device for DMA memory acquisition (AMD and Thunderbolt):
+# AMD and Thunderbolt are sensitive for reads outside allowed ranges. A memory map must
+# be provided manually (get it from the target with MemProcFS or Sysinternals RAMMap).
+# By default LeechCore will try to auto-detect memory unless memmap is manually specified
+# here as -1.
+text_memmap = """
+0000         1000 -        9cfff
+0001       100000 -       101fff
+0002       103000 -     ad137fff
+0003    100000000 -    43e5fffff"""
+x = leechcorepyc.LeechCore('fpga', '', 0, -1)
+x.command_data(LC_CMD_MEMMAP_SET, bytes(text_memmap, 'utf-8'))
+
+
+
+
+# Initialize connecting to remote LiveCloudKd hyper-v machine
+
+```
+
 
 
 
