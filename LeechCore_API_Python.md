@@ -46,7 +46,7 @@ text_memmap = """
 0002       103000 -     ad137fff
 0003    100000000 -    43e5fffff"""
 x = leechcorepyc.LeechCore('fpga', '', 0, -1)
-x.command_data(LC_CMD_MEMMAP_SET, bytes(text_memmap, 'utf-8'))
+x.command_data(leechcorepyc.LC_CMD_MEMMAP_SET, bytes(text_memmap, 'utf-8'))
 
 
 
