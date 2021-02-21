@@ -17,14 +17,12 @@ If successful, LeechCore should now be installed and possible to use. If doing D
 ## Minimal Example:
 
 ```Python
+# Initialize using FPGA hardware device for DMA memory acquisition and then
+# read 16 (0x10) bytes from physical address 0x1000.
 import leechcorepyc
-
-# Initialize using FPGA hardware device for DMA memory acquisition:
 x = leechcorepyc.LeechCore('fpga')
-# Read 0x10 bytes from physical address 0x1000 using DMA:
 b = x.read(0x1000, 0x10)
 print(b) # -> b'\xe9M\x06\x00\x01\x00\x00\x00\x01\x00\x00\x00?\x00\x18\x10'
-
 ```
 
 
@@ -32,21 +30,48 @@ print(b) # -> b'\xe9M\x06\x00\x01\x00\x00\x00\x01\x00\x00\x00?\x00\x18\x10'
 The examples below show how it's possible to initialize LeechCore in different ways. Each initialization example should be run individually and not at the same time.
 ```Python
 # 1. Initialize using FPGA hardware device for DMA memory acquisition (Intel):
+import leechcorepyc
 x = leechcorepyc.LeechCore('fpga')
 
 
 # 2. Initialize using FPGA hardware device for DMA memory acquisition (AMD and Thunderbolt):
-# AMD and Thunderbolt are sensitive for reads outside allowed ranges. A memory map must
-# be provided manually (get it from the target with MemProcFS or Sysinternals RAMMap).
-# By default LeechCore will try to auto-detect memory unless memmap is manually specified
-# here as -1.
-text_memmap = """
+# AMD systems and Thunderbolt are sensitive for reads outside allowed ranges. A memory map
+# which is specific to each system hardware is recommended to be provided manually (get it
+# from the target with MemProcFS or Sysinternals RAMMap). By default LeechCore will try to
+# auto-detect memory unless memmap is manually specified here as -1 dummy value.
+text_memmap_example = """
 0000         1000 -        9cfff
 0001       100000 -       101fff
 0002       103000 -     ad137fff
 0003    100000000 -    43e5fffff"""
+import leechcorepyc
 x = leechcorepyc.LeechCore('fpga', '', 0, -1)
-x.command_data(leechcorepyc.LC_CMD_MEMMAP_SET, bytes(text_memmap, 'utf-8'))
+x.command_data(leechcorepyc.LC_CMD_MEMMAP_SET, bytes(text_memmap_example, 'ascii'))
+
+
+# 3. Initialize using FPGA hardware device with debug console (non-python) output
+# extra verbose (-v -vv) at initialization and then disable debug output.
+import leechcorepyc
+x = leechcorepyc.LeechCore('fpga', '', leechcorepyc.LC_CONFIG_PRINTF_ENABLED + leechcorepyc.LC_CONFIG_PRINTF_V + leechcorepyc.LC_CONFIG_PRINTF_VV)
+x.set_option(leechcorepyc.LC_OPT_CORE_PRINTF_ENABLE, 0)
+
+
+# 4. Initialize using FPGA hardware device with debug console (non-python) output
+# super extra verbose (-v -vv -vvv) to see all PCIe TLPs at initialization and
+# then disable debug output.
+import leechcorepyc
+x = leechcorepyc.LeechCore('fpga', '', leechcorepyc.LC_CONFIG_PRINTF_ENABLED + leechcorepyc.LC_CONFIG_PRINTF_V + leechcorepyc.LC_CONFIG_PRINTF_VV + leechcorepyc.LC_CONFIG_PRINTF_VVV)
+x.set_option(leechcorepyc.LC_OPT_CORE_PRINTF_ENABLE, 0)
+
+
+# 5. Initialize reading VirtualBox .core dump file as read-only memory device.
+# memory map is retrieved from .core dump files automatically.
+# LeechCore also supports .raw, .dmp, .core, .vmware dump files automatically.
+import leechcorepyc
+x = leechcorepyc.LeechCore('file://C:/Dumps/WIN10.core')
+print(x.memmap) # -> 
+
+
 
 
 
