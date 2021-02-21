@@ -1,0 +1,34 @@
+## Python API
+
+Most functionality in LeechCore is exported in a Python API. To make things easier the API is packaged in a pip package which is available as [`leechcorepyc`](https://pypi.org/project/leechcorepyc/) on Python PIP. This is also the preferred way of installing the Python package even though it's completely possible to compile and install locally.
+
+The Python PIP package is a native CPython C Extension and are only available for 64-bit Linux (in source and binary) and for 64-bit Windows (binary).
+
+If using the Python API outside the Python PIP package please note that python may have to be started from the same folder as `leechcorepyc.pyd` (Windows) or `leechcorepyc.so` (Linux).
+
+### Installing:
+
+To install LeechCore for Python please run:
+
+`pip install leechcorepyc`
+
+If successful, LeechCore should now be installed and possible to use. If doing DMA attacks using an FPGA on Linux permissions may have to be relaxed on some /dev/ devices (please see the [FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA) guide section) or be run as root. On 64-bit Windows 10 it should just work.
+
+### Example:
+
+
+
+
+
+### Functionality:
+
+#### Initialization API
+After `VmmPy` is loaded it has to be initialized. Depending on whether it should be initialized from file, fpga or something else different VmmPy_Initialize should be called with a different list of string parameters in the first argument. The arguments are the same as given as options when starting The Memory Process File System.
+
+```Python
+def VmmPy_Initialize(args, is_printf = True, is_verbose = False, is_verbose_extra = False, is_verbose_tlp = False, page_table_base = 0):
+def VmmPy_Initialize_Plugins():
+def VmmPy_Close():
+def VmmPy_Refresh():
+
+```
