@@ -65,11 +65,11 @@ x.set_option(leechcorepyc.LC_OPT_CORE_PRINTF_ENABLE, 0)
 
 
 # 5. Initialize reading VirtualBox .core dump file as read-only memory device.
-# memory map is retrieved from .core dump files automatically.
-# LeechCore also supports .raw, .dmp, .core, .vmware dump files automatically.
+# LeechCore also supports .raw, .dmp, .core, .vmware dump files.
+# Memory map is retrieved from dump files to the '.memmap' field.
 import leechcorepyc
-x = leechcorepyc.LeechCore('file://C:/Dumps/WIN10.core')
-print(x.memmap) # -> 
+x = leechcorepyc.LeechCore('file://C:\\Dumps\\WIN10.core')
+print(x.memmap) # -> [{'base': 0, 'size': 3758096384, 'offset': 18860}, {'base': 3758096384, 'size': 50331648, 'offset': 3758115244}, ...]
 
 
 
