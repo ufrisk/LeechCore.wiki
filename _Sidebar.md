@@ -1,9 +1,10 @@
 ## **Overview**
 - **[Home](https://github.com/ufrisk/LeechCore/wiki)**
 
-## **LeechAgent**
-- **[Overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent)**
-- **[Installing](https://github.com/ufrisk/LeechCore/wiki/LeechAgent_Install)**
+## **API**
+- **[C/C++ API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API)**
+- **[C# API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API_CSharp)**
+- **[Python API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API_Python)**
 
 ## **Acquisition Methods**
 - **[FILE](https://github.com/ufrisk/LeechCore/wiki/Device_File)**
@@ -20,6 +21,9 @@
 - **[LiveKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveKd)**
 - **[WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)**
 
+## **LeechAgent**
+- **[Overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent)**
+- **[Installing](https://github.com/ufrisk/LeechCore/wiki/LeechAgent_Install)**
+
 ## **Development**
-- **[C/C++ API](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API)**
 - **[Building](https://github.com/ufrisk/LeechCore/wiki/Dev_Building)**

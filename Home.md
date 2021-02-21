@@ -11,6 +11,8 @@ The LeechCore library does not exist as a stand-alone component. The LeechCore i
 
 Some supported devices are supported through separate plugin module `.so`/`.dll` files. Some plugins are documented in this guide. For all plugins and drivers please also see the [LeechCore plugin](https://github.com/ufrisk/LeechCore-plugins) Github repository.
 
+**LeechCore is available on [Python PIP](https://pypi.org/project/leechcorepyc/)**. Please also have a look at the [Python API examples](https://github.com/ufrisk/LeechCore/wiki/LeechCore_API_Python) in this guide.
+
 The LeechAgent Remote Acquisition and Analysis Agent:
 =====================================================
 
