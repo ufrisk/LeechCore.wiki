@@ -158,6 +158,9 @@ read_scatter([int: addr1, ..., int: addrN]) -> array of dict with read pages
 get_option(int: option-id leechcorepyc.LC_OPT*) -> int: option value
 set_option(int: option-id leechcorepyc.LC_OPT*, int: option value) -> None
 command_data(int: command-id leechcorepyc.LC_CMD*, [bytes: input data]) -> bytes: output data
+tlp_write([bytes: tlp0, ..., bytes: tlpN]) -> None
+tlp_read(function: read_callback, [bool: supress_tlp_cpl_on_read, bool: background_thread]) -> None
+tlp_tostring(bytes: tlp) -> str: tlp as human-readable string
 
 # object fields:
 call_statistics  # dict of call statistics
@@ -170,4 +173,57 @@ is_volatile      # bool if device memory is live or static
 is_keepalive     # enable a background read every 2s
 is_remote        # bool if device is remote
 is_remote_nocompress
+```
+
+## Example Read/Write PCIe TLPs:
+The example below displays how raw PCIe TLPs may be both written and read. PCIe TLP read/write requires a supported FPGA device connected to PCI Express of the target system.
+```Python
+import time
+import binascii
+import leechcorepyc
+
+# Callback function to retrieve received PCIe TLPs. TLPs are forwarded
+# to the registered callback function one at a time 'inline'.
+# NB! CALLBACK _MUST_NEVER_ CALL BACK INTO LEECHCORE FOR ANY REASON!
+def tlp_read_cb(tlp_bytes, tlp_desc):
+    print('TLP CALLBACK RECEIVED:')
+    print(tlp_desc)
+
+try:
+    # Initialize a new LeechCore FPGA backed object with default options.
+    x = leechcorepyc.LeechCore('fpga')
+    #
+    # By default TLPs from the host system towards the device PCIe
+    # configuration space is filtered. Disable this filtering to
+    # receive most TLPs (config read TLPs towards Xilinx FPGA core
+    # config space is still not received). This is done by zero bit
+    # number 204 (25 bytes + 4 bits) in 'pcileech_fifo.sv'.
+    x.command_data(leechcorepyc.LC_CMD_FPGA_CFGREGCFG_MARKWR + 25, b'\x00\x00\x10\x00')
+    #
+    # Register TLP callback for received TLPs. Callback can either
+    # be peformed automatically in the background or whenever the
+    # callback register function is called. In this case it will be
+    # in the background. Also, TLPs related to memory reads will not
+    # be filtered.
+    x.tlp_read(tlp_read_cb, False, True)
+    #
+    # Create a read TLP and send it. Sent TLPs are not delivered via
+    # callback so print the TLP on-screen manually before sending it.
+    # Results will be received by the callback.
+    # TLP reads 6 DWORDS (24 bytes) from address 0x1000).
+    wr_tlp_1 = binascii.unhexlify("00000006040000ff00001000")
+    print('TLP TO SEND:')
+    print(x.tlp_tostring(wr_tlp_1))
+    x.tlp_write([wr_tlp_1])
+    #
+    # TLPs will continue to be received by the callback function
+    # until Python program exits or LeechCore object is closed.
+    # As an example it may be interesting to run on the target
+    # system, as root, 'lspci -d 10ee:0666 -xxx' to see config
+    # space read requests delivered to the callback function.
+    time.sleep(1)
+    input("Press Enter to exit")
+    x.close()
+except Exception as e:
+    print(e)
 ```
