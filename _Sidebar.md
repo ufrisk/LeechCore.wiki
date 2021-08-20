@@ -9,6 +9,7 @@
 ## **Acquisition Methods**
 - **[FILE](https://github.com/ufrisk/LeechCore/wiki/Device_File)**
 - **[REMOTE](https://github.com/ufrisk/LeechCore/wiki/Device_Remote)**
+- **[EXISTING](https://github.com/ufrisk/LeechCore/wiki/Device_Existing)**
 - **[HW: USB3380](https://github.com/ufrisk/LeechCore/wiki/Device_USB3380)**
 - **[HW: FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)**
 - **[HW: FPGA/RawUDP](https://github.com/ufrisk/LeechCore/wiki/Device_RawUDP)**
@@ -17,8 +18,9 @@
 - **[Hyper-V Saved State](https://github.com/ufrisk/LeechCore/wiki/Device_HyperV_SavedState)**
 - **[TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)**
 - **[DumpIt](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)**
-- **[LiveCloudKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveCloudKd)**
 - **[LiveKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveKd)**
+- **[LiveCloudKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveCloudKd)**
+- **[VMWare](https://github.com/ufrisk/LeechCore/wiki/Device_VMWare)**
 - **[WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)**
 
 ## **LeechAgent**

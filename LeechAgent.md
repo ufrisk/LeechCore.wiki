@@ -4,10 +4,10 @@ The LeechAgent is an agent running, on a remote computer, as a service (or ordin
 
 The LeechAgent accepts, by default, incoming connections from clients whose users are administrators on the system running the LeechAgent. Mutual authentication and encryption are provided, by default, by active directory based kerberos - making the user experience completely seamless.
 
-**<p align="center">An introduction demo is available on YouTube:<br><a href="https://www.youtube.com/watch?v=Mij6LY1z4SY" alt="Demo: Remote memory analysis with MemProcFS and PCILeech" target="_new"><img src="http://img.youtube.com/vi/Mij6LY1z4SY/0.jpg" height="300"/></p>**
-
 ### Simultaneous remote connections - PCILeech and MemProcFS
-The LeechAgent allows for up to ten (10) simultaneous client connections from applications such as [PCILeech](https://github.com/ufrisk/pcileech) and [MemProcFS](https://github.com/ufrisk/MemProcFS). Connected applications may access and dump physical memory of the system running the LeechAgent. It's possible for the LeechAgent to acquire memory using any acquisition method supported by the LeechCore library. The image below shows MemProcFS instance connected to a remotely installed LeechAgent.
+The LeechAgent allows for simultaneous client connections from applications such as [PCILeech](https://github.com/ufrisk/pcileech) and [MemProcFS](https://github.com/ufrisk/MemProcFS).
+
+Connected applications may access and dump physical memory of the system running the LeechAgent. It's possible for the LeechAgent to acquire memory using any acquisition method supported by the LeechCore library. This includes host system memory via WinPMEM and VM memory from VMWare or Hyper-V. The image below shows MemProcFS instance connected to a remotely installed LeechAgent.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-memprocfs.png" height="300"/></p>
 
@@ -18,12 +18,14 @@ Execute MemProcFS memory analysis scripts coded in Python on the remote LeechAge
 
 ### Easy no-configuration installation
 The video below shows the process of installing the LeechAgent to a remote computer, connecting to it with MemProcFS to analyze and dump the memory while also connecting to it in parallel with PCILecch to submit a Python memory analysis script that make use of the [MemProcFS API](https://github.com/ufrisk/MemProcFS/wiki/API_Python) to analyze the remote CPU page tables for rwx-sections. Click on the video to open a higher-quality version on Youtube.
-<p align="center"><a href="https://www.youtube.com/watch?v=UIsNWJ5KTvQ" alt="Installing the LeechAgent, Dumping remote memory and running remote Python analysis scripts." target="_new"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-anim.gif"/></a>&nbsp;&nbsp;<a href="https://www.youtube.com/watch?v=Mij6LY1z4SY" alt="Demo: Remote memory analysis with MemProcFS and PCILeech" target="_new"><img src="http://img.youtube.com/vi/Mij6LY1z4SY/0.jpg" height="285"/></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=UIsNWJ5KTvQ" alt="Installing the LeechAgent, Dumping remote memory and running remote Python analysis scripts." target="_new"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-anim.gif"/></a></p>
 
 Please also see the blog entries below for more information about the LeechAgent and the earlier, less capable, version of named the LeechService.
 
 * Blog: [Introducing the LeechAgent](http://blog.frizk.net/2019/04/LeechAgent.html)
 * Blog: [Remote LIVE Memory Analysis with The Memory Process File System v2.0](https://blog.frizk.net/2019/01/remote-live-memory-analysis.html)
+
+***
 
 ## Installing the LeechAgent service
 
@@ -51,3 +53,25 @@ Start the LeechAgent as a stand-along non-service executable in interactive mode
 Start the LeechAgent in interactive no-security mode using DumpIt - allowing anyone with network access to port `tcp/28473` to connect to acquire physical memory and also to execute arbitrary code as the current user.
 
 - `DumpIt.exe /LIVEKD /A LeechAgent.exe /C "-interactive -insecure"`
+
+***
+
+### Usage Examples:
+
+In the examples it is assumed that:
+ * The `LeechAgent` is installed as a service on the computer `infected.evilcorp.com`.
+ * In the `evilcorp.com` active directory domain.
+ * WinPMEM and Embedded Python is co-bundled in the LeechAgent remote install.
+ * The connecting user is an administrator on the target computer.
+
+#### Execute Python Code remotely using PCILeech and retrieve the result:
+* `pcileech.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com agent-execpy agent-find-rwx.py`
+
+#### MemProcFS forensic memory analysis remotely and retrieve the elasticsearch compatible result to the C:\Temp directory:
+* `pcileech.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com agent-elastic -out C:\Temp\`
+
+#### Use MemProcFS to analyze the remote system (analysis locally, memory acquisition from remote system):
+* `memprocfs.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com`
+
+#### Use MemProcFS to analyze the remote system (both analysis and memory acquisition on the remote system):
+* `memprocfs.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com` -remotefs`

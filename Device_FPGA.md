@@ -39,6 +39,8 @@ Please specify the acquisition device type (and optionally additional configurat
 
 `tmprobe=` Probe delay in uS (default depends on FPGA device).
 
+`bdf=` Override device id. Example: `bdf=0x0400` sets device id to `04:00.0` regardless of actual device id.
+
 `algo=` read algorithm as per below.
 | # | algorithm description       |
 | - | --------------------------- |

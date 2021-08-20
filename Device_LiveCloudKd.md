@@ -40,7 +40,7 @@ Examples:
 
 ### Requirements:
 
-Depends on LiveCloudKd. Please download the latest version of **[LiveCloudKd - leechcore_hyperv_plugin.zip](https://github.com/gerhart01/LiveCloudKd/releases/latest/)** from Github. Please unzip the contents i.e. `hvmm.sys`, `leechcore_device_hvmm.dll` and `LiveCloudKdSdk.dll` into the directory where `leechcore.dll` resides (usually alongside `pcileech.exe` / `MemProcFS.exe`).
+Depends on LiveCloudKd. Please download the latest version of **[LiveCloudKd - leechcore_hyperv_plugin.zip](https://github.com/gerhart01/LiveCloudKd/releases/latest/)** from Github. Please unzip the contents i.e. `hvmm.sys`, `leechcore_device_hvmm.dll` and `hvlib.dll` into the directory where `leechcore.dll` resides (usually alongside `pcileech.exe` / `MemProcFS.exe`).
 
 Please note that MemProcFS also have a separate dependency on the dokany user mode file system (documented in MemProcFS project).
 
