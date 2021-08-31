@@ -26,6 +26,16 @@ The LeechCore/PCILeech/MemProcFS process must be started in elevated administrat
 
 Please specify the acquisition device type in `LC_CONFIG.szDevice` when calling `LcCreate`. The acquisition device type is `hvmm`.
 
+**Options:**
+
+`id=<vm id number>` - use specific vm id number instead of asking at startup (if multiple VMs are running).
+
+`listvm` - list the virtual machines and their ids.
+
+`unix` - treat the VM as a non-windows machine skipping some checks resulting in faster startup-times.
+
+`nvolatile` - treat the VM memory as static non-volatile memory (same as dump file). Not recommended for MemProcFS since memory is likely to start to drift and background refreshes will be disabled.
+
 **PCILeech / MemProcFS:**
 
 Please specify the device type in the `-device` option to PCIleech/MemProcFS.
