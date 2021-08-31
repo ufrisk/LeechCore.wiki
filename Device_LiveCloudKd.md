@@ -46,6 +46,8 @@ Examples:
 
 `-device hvmm`
 
+`-device hvmm://id=3,unix`
+
 ***
 
 ### Requirements:
