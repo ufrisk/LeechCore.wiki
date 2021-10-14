@@ -19,6 +19,8 @@ Please specify the acquisition device type (and optionally additional configurat
 
 **Options:**
 
+`ft2232h=1` Use `FT2232H` and `FTD2XX.DLL` for USB2 connection (instead of default `FT601/FTD3XX.DLL`).
+
 `pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
 
 `pcienotconnected=` PCIe connection requirement: 0 = PCIe connection required (default); 1 = PCIe connection not required.
@@ -70,7 +72,16 @@ Examples:
 
 Requires the FPGA hardware which is connected to the target computer over PCIe and to the analysis computer over USB. 
 
-<b>Windows:</b> FTDI drivers have to be installed if FPGA is used on Windows. Download the 64-bit [`FTD3XX.dll`](https://www.ftdichip.com/Drivers/D3XX/FTD3XXLibrary_v1.3.0.4.zip) from FTDI and place it alongside `leechcore.dll`. 
+#### Windows:
+FTDI drivers have to be installed if FPGA is used on Windows.
 
-<b>Linux:</b> Requires the driver leechcore_ft601_driver_linux from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_ft601_driver_linux.so` alongside `leechcore.so`. This driver is pre-packaged together with the binary release distribution of LeechCore. Also requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required) alternatively a [Kernel Driver](https://github.com/lambdaconcept/ft60x_driver) provided by LambdaConcept. The leechcore_ft601_driver_linux 
+Download the 64-bit [`FTD3XX.dll`](https://www.ftdichip.com/Drivers/D3XX/FTD3XXLibrary_v1.3.0.4.zip) from FTDI and place it alongside `leechcore.dll`.
+
+If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
+
+
+#### Linux:
+Requires the driver leechcore_ft601_driver_linux from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_ft601_driver_linux.so` alongside `leechcore.so`. This driver is pre-packaged together with the binary release distribution of LeechCore. Also requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required) alternatively a [Kernel Driver](https://github.com/lambdaconcept/ft60x_driver) provided by LambdaConcept. The leechcore_ft601_driver_linux 
  driver will automatically attempt to locate the kernel driver before using libusb.
+
+If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
