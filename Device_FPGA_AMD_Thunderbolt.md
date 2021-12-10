@@ -16,11 +16,11 @@ The physical memory map usually stay the same between reboots. UEFI upgrades, me
 
 ### Known memory map / access to the system
 
-If the target system memory map is known it's possible to supply it as a file to PCILeech and MemProcFS - `-memmap physmemmap.txt`. This is the recommended approach to avoid issues.
+If the target system memory map is known it's possible to supply it as a file to PCILeech and MemProcFS `-memmap physmemmap.txt`. This is the recommended approach to avoid issues.
 
 if the memory map is not known but it's possible to log on to the target Windows system the memory map may be retrieved using [Sysinternals RAMMap](https://docs.microsoft.com/en-us/sysinternals/downloads/rammap) from Microsoft.
 
-The physical memory map is found in the tab **Physical Ranges** or RAMMap.
+The physical memory map is found in the tab **Physical Ranges** of RAMMap.
 
 <img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/rammap-physranges.gif"/>
 
@@ -63,10 +63,10 @@ If MemProcFS is used the memory map file will be found in `M:\sys\memmap\physmem
 
 ### Examples:
 
-`pcileech.exe dump -memmap auto` - Dump memory from a Windows target using the memory map auto-detect. NB! this is a high risk operation and should only be used as last resort (please see above).
+`pcileech.exe dump -memmap auto` Dump memory from a Windows target using the memory map auto-detect. NB! this is a high risk operation and should only be used as last resort (please see above).
 
-`memprocfs.exe -memmap auto` - Mount live memory from a Windows target using the memory map auto-detect. NB! this is a high risk operation and should only be used as last resort (please see above).
+`memprocfs.exe -memmap auto` Mount live memory from a Windows target using the memory map auto-detect. NB! this is a high risk operation and should only be used as last resort (please see above).
 
-`pcileech.exe dump -memmap physmemmap.txt` - Dump memory from a target system using a user-supplied memory map containing valid physical memory ranges.
+`pcileech.exe dump -memmap physmemmap.txt` Dump memory from a target system using a user-supplied memory map containing valid physical memory ranges.
 
-`memprocfs.exe -memmap auto` - Mount live memory from a Windows target using a user-supplied memory map containing valid physical memory ranges.
+`memprocfs.exe -memmap auto` Mount live memory from a Windows target using a user-supplied memory map containing valid physical memory ranges.
