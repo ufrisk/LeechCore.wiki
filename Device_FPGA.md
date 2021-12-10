@@ -8,6 +8,8 @@ Facts in short:
  - Acquired memory is assumed to be **volatile**.
  - Have additional requirements.
 
+If having issues with DMA not working fully on AMD or Thunderbolt please check out [DMA on AMD and Thunderbolt](Device_FPGA_AMD_Thunderbolt).
+
 ***
 
 ### Connection string:
