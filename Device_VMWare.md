@@ -4,6 +4,7 @@ The LeechCore library supports reading **live VMWare Workstation Guest VM** memo
 
 Facts in short:
  - Tested on VMWare workstation 16.
+ - VMs with TPM/SecureBoot enabled are **not** supported.
  - Must be started in elevated admin command prompt.
  - Acquires memory in **read/write** mode.
  - Acquired memory is assumed to be **volatile**.
