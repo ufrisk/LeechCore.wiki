@@ -11,6 +11,8 @@ Facts in short:
 
 The LeechCore/PCILeech/MemProcFS process must be started in elevated administrator mode for LiveCoudKd to be able to capture live memory from Hyper-V guests if running in local (non remote) mode.
 
+If LiveCloudKd does not work on first attempt please try to disable dynamic memory on the virtual machine and retry.
+
 ***
 
 ### tl;dr;
@@ -61,7 +63,7 @@ Please note that MemProcFS also have a separate dependency on the dokany user mo
 ### Example:
 The below example shows a user starting MemProcFS, from an elevated administrative command prompt, by running `MemProcFS.exe -device hvmm`. LiveCloudKd will load the hvmm.sys driver into the kernel - querying which Hyper-V Guest VMs that may be selected. The user selects a Guest VM and is then able to access the guest virtual memory in the MemProcFS file system.
 
-Please note that the slow copying speed (179MB/s) in the below example is related to a the target disk - not LiveCloudKd.
+Please note that the slow copying speed (179MB/s) in the below example is related to a slow target disk - not LiveCloudKd.
 
 [[resources/livecloudkd.png]]
 
