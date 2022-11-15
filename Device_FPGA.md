@@ -52,8 +52,9 @@ Please specify the acquisition device type (and optionally additional configurat
 | 1 | async tiny read             |
 | 2 | old normal read             |
 | 3 | old tiny read               |
+| 4 | old async read              |
 
-Please note that the async algorithm is only available on WIndows; Linux will fallback to the synchronous "old" algorithm automatically.
+Please note that the async algorithm is only available on Windows; Linux will fallback to the synchronous "old" algorithm automatically.
 
 
 **PCILeech / MemProcFS:**
