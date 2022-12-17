@@ -12,6 +12,7 @@ The currently supported formats are:
 - Raw Memory Dump File.
 - Full Microsoft Crash Dump File.
 - Full ELF Core Dump.
+- LiME v1 Dump File.
 - VMware memory save file.
 
 The dump file must be a minimum of 16MB to be recognized as a dump file. i.e. - if the file opened contains the crash dump header it will be treated as a crash dump file. If no special file format is detected the file will be treated as a raw linear memory dump file.
