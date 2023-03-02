@@ -31,4 +31,4 @@ Examples:
 
 ### Requirements:
 
-Depends on `DumpIt.exe`. Please download the latest version of [Comae DumpIt](https://www.comae.com) from Comae.
+Depends on `DumpIt.exe`. Please download the latest version of [DumpIt](https://www.magnetforensics.com/resources/magnet-dumpit-for-windows) from Magnet Forensics.
