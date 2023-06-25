@@ -68,7 +68,7 @@ Below is a short guide how to configure the QEMU VM on Ubuntu 22.04. In addition
 #### Editing VM XML config in virt-manager:
 If using virt-manager edit the VM domain XML config to create the shared memory device used and optionally also the QMP socket (for reading the VM physical memory map). XML editing may have to first be enabled in virt-manager menu `Edit>Preferences>General Enable XML editing`.
 
-Open VM XML configuration. Before end `</domain>` XML tag add:
+Open VM XML configuration. Before end `</domain>` XML tag add **(Ubuntu 22.04)**:
 ```XML
   <qemu:commandline>
     <qemu:arg value="-object"/>
@@ -79,6 +79,19 @@ Open VM XML configuration. Before end `</domain>` XML tag add:
     <qemu:arg value="unix:/tmp/qmp-win7.sock,server,nowait"/>
   </qemu:commandline>
 ```
+
+Open VM XML configuration. Before end `</domain>` XML tag add **(Ubuntu 20.04)**:
+```XML
+  <qemu:commandline>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="memory-backend-file,id=qemu-ram,size=6144M,mem-path=/dev/shm/qemu-win7.mem,share=on"/>
+    <qemu:arg value="-numa"/>
+    <qemu:arg value="node,memdev=qemu-ram"/>
+    <qemu:arg value="-qmp"/>
+    <qemu:arg value="unix:/tmp/qmp-win7.sock,server,nowait"/>
+  </qemu:commandline>
+```
+
 In the above config the shared memory device will be called `qemu-win7.mem`. It must be stored at `/dev/shm`.
 
 The memory must have exactly the same amount as configured in the VM. In this example VM the memory is 6GB (6144MB). Change the memory size at `size=6144M`.
@@ -94,8 +107,8 @@ Ubuntu deploys a security feature called Apparmor that must be configured to all
 
 Open the file: `/etc/apparmor.d/local/abstractions/libvirt-qemu` and add the lines (modify to what your devices are called if needed):
 ```
-/dev/shm/qemu-mem-win7 rw,
-/tmp/qmp-socket-win7 rw,
+/dev/shm/qemu-win7.mem rw,
+/tmp/qmp-win7.sock rw,
 ```
 
 After Apparmor have been configured restart the libvirt service by running:
@@ -110,9 +123,9 @@ It's also possible to run this directly from qemu not using libvirt / virt-manag
  qemu-system-x86_64 -kernel vmlinuz.x86_64 -m 512  -drive format=raw,file=debian.img,if=virtio,aio=native,cache.direct=on, \
                     -enable-kvm -append "root=/dev/mapper/cl-root console=ttyS0 earlyprintk=serial,ttyS0,115200 nokaslr"   \ 
                     -initrd initramfs.x86_64.img \
-                    -object memory-backend-file,id=mem,size=512M,mem-path=/dev/shm/qemu-mem-win7,share=on \
+                    -object memory-backend-file,id=mem,size=512M,mem-path=/dev/shm/qemu-win7.mem,share=on \
                     -machine memory-backend=mem \
-                    -qmp unix:/tmp/qmp-socket-win7
+                    -qmp unix:/tmp/qmp-win7.sock,server,nowait
 ```
 
 
