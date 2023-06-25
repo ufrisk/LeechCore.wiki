@@ -94,7 +94,7 @@ Open VM XML configuration. Before end `</domain>` XML tag add **(Ubuntu 20.04)**
 
 In the above config the shared memory device will be called `qemu-win7.mem`. It must be stored at `/dev/shm`.
 
-The memory must have exactly the same amount as configured in the VM. In this example VM the memory is 6GB (6144MB). Change the memory size at `size=6144M`.
+**The memory must have exactly the same amount as configured in the VM. In this example VM the memory is 6GB (6144MB). Change the memory size at `size=6144M`**.
 
 A QMP unix socket is also created at: `/tmp/qmp-win7.sock`. This socket is queried by the QEMU plugin to retrieve the VM physical memory map.
 
