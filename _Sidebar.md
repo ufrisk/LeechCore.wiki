@@ -21,6 +21,7 @@
 - **[DumpIt](https://github.com/ufrisk/LeechCore/wiki/Device_DumpIt)**
 - **[LiveKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveKd)**
 - **[LiveCloudKd](https://github.com/ufrisk/LeechCore/wiki/Device_LiveCloudKd)**
+- **[QEMU](https://github.com/ufrisk/LeechCore/wiki/Device_QEMU)**
 - **[VMWare](https://github.com/ufrisk/LeechCore/wiki/Device_VMWare)**
 - **[WinPMEM](https://github.com/ufrisk/LeechCore/wiki/Device_WinPMEM)**
 
