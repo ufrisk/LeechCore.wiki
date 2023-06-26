@@ -123,9 +123,8 @@ It's also possible to run this directly from qemu not using libvirt / virt-manag
  qemu-system-x86_64 -kernel vmlinuz.x86_64 -m 512  -drive format=raw,file=debian.img,if=virtio,aio=native,cache.direct=on, \
                     -enable-kvm -append "root=/dev/mapper/cl-root console=ttyS0 earlyprintk=serial,ttyS0,115200 nokaslr"   \ 
                     -initrd initramfs.x86_64.img \
-                    -object memory-backend-file,id=mem,size=512M,mem-path=/dev/shm/qemu-win7.mem,share=on \
-                    -machine memory-backend=mem \
-                    -qmp unix:/tmp/qmp-win7.sock,server,nowait
+                    -object memory-backend-file,id=mem,size=512M,mem-path=/dev/shm/qemu.mem,share=on \
+                    -qmp unix:/tmp/qmp.sock,server,nowait
 ```
 
 
