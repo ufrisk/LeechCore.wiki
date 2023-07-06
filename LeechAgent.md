@@ -1,8 +1,12 @@
 ## The LeechAgent
 
-The LeechAgent is an agent running, on a remote computer, as a service (or ordinary program) that opens up a listener on port `tcp/28473`. The LeechAgent exists for 32-bit and 64-bit Windows. The LeechAgent currently does not exist for non-Windows platforms.
+The LeechAgent is an agent running, on a remote computer, as a service (or ordinary program in interactive mode) The LeechAgent communicates over port `tcp/445` or `tcp/28473`. The LeechAgent exists for 32-bit and 64-bit Windows. The LeechAgent currently does not exist for non-Windows platforms.
 
-The LeechAgent accepts, by default, incoming connections from clients whose users are administrators on the system running the LeechAgent. Mutual authentication and encryption are provided, by default, by active directory based kerberos - making the user experience completely seamless.
+The LeechAgent accepts, by default, incoming connections from clients whose users are administrators on the system running the LeechAgent. Mutual authentication and encryption are provided, by default, by active directory based kerberos - making the user experience completely seamless. It's also possible to connect using NTLM - primarily to non-domain joined computers.
+
+Download the latest pre-packaged LeechAgent from the [LeechCore releases section](https://github.com/ufrisk/LeechCore/releases/latest). The LeechAgent comes pre-packaged with WinPMEM for memory acquisition and MemProcFS for remote memory analysis.
+
+
 
 ### Simultaneous remote connections - PCILeech and MemProcFS
 The LeechAgent allows for simultaneous client connections from applications such as [PCILeech](https://github.com/ufrisk/pcileech) and [MemProcFS](https://github.com/ufrisk/MemProcFS).
@@ -16,14 +20,14 @@ Execute MemProcFS memory analysis scripts coded in Python on the remote LeechAge
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-rwx.png" height="175"/><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-exec.png" height="175"/></p>
 
-### Easy no-configuration installation
-The video below shows the process of installing the LeechAgent to a remote computer, connecting to it with MemProcFS to analyze and dump the memory while also connecting to it in parallel with PCILecch to submit a Python memory analysis script that make use of the [MemProcFS API](https://github.com/ufrisk/MemProcFS/wiki/API_Python) to analyze the remote CPU page tables for rwx-sections. Click on the video to open a higher-quality version on Youtube.
-<p align="center"><a href="https://www.youtube.com/watch?v=UIsNWJ5KTvQ" alt="Installing the LeechAgent, Dumping remote memory and running remote Python analysis scripts." target="_new"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-anim.gif"/></a></p>
 
-Please also see the blog entries below for more information about the LeechAgent and the earlier, less capable, version of named the LeechService.
 
-* Blog: [Introducing the LeechAgent](http://blog.frizk.net/2019/04/LeechAgent.html)
-* Blog: [Remote LIVE Memory Analysis with The Memory Process File System v2.0](https://blog.frizk.net/2019/01/remote-live-memory-analysis.html)
+### MemProcFS Remoting
+It's possible to run MemProcFS analysis on the remote host - giving extremely fast access to the local remote memory. File system calls are proxied to the remote host. Only file listings, reads and writes in the virtual file system are transmitted over the network resulting in an extremely efficient low-bandwith memory analysis.
+
+Read more about [MemProcFS Remoting](https://github.com/ufrisk/MemProcFS/wiki/_Remoting) on the MemProcFS wiki.
+
+
 
 ***
 
@@ -37,7 +41,7 @@ It's possible to run the LeechAgent in interactive non-service mode. If running 
 Interactive mode is useful for testing, or if the [DumpIt](./Device_DumpIt) memory acquisition method is used to acquire live memory.
 
 If running in insecure mode no authentication takes place - anyone with network access to the 
-port `tcp/28473` may connect and start acquiring memory. Also the connection between the client and server won't be encrypted over the network. Furthermore, no logging to the event log will take place. Insecure mode may be useful for testing or if the target computer is not a part of an active directory domain.
+port `tcp/445` or `tcp/28473` may connect and start acquiring memory. Also the connection between the client and server won't be encrypted over the network. Furthermore, no logging to the event log will take place. Insecure mode may be useful for testing or if the target computer is not a part of an active directory domain.
 
 If using DumpIt or WinPMEM to acquire memory remember to start the application as elevated administrator.
 
@@ -46,11 +50,11 @@ Start the LeechAgent as a stand-alone non-service executable in interactive mode
 
 - `LeechAgent.exe -interactive`
 
-Start the LeechAgent as a stand-along non-service executable in interactive mode insecure (no security) mode - allowing anyone with network access to port `tcp/28473` to connect to acquire physical memory and also to execute arbitrary code as the current user.
+Start the LeechAgent as a stand-along non-service executable in interactive mode insecure (no security) mode - allowing anyone with network access to port `tcp/445` or `tcp/28473` to connect to acquire physical memory and also to execute arbitrary code as the current user.
 
 - `LeechAgent.exe -interactive -insecure`
 
-Start the LeechAgent in interactive no-security mode using DumpIt - allowing anyone with network access to port `tcp/28473` to connect to acquire physical memory and also to execute arbitrary code as the current user.
+Start the LeechAgent in interactive no-security mode using DumpIt - allowing anyone with network access to port `tcp/445` or `tcp/28473` to connect to acquire physical memory and also to execute arbitrary code as the current user.
 
 - `DumpIt.exe /LIVEKD /A LeechAgent.exe /C "-interactive -insecure"`
 
@@ -70,8 +74,11 @@ In the examples it is assumed that:
 #### MemProcFS forensic memory analysis remotely and retrieve the elasticsearch compatible result to the C:\Temp directory:
 * `pcileech.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com agent-elastic -out C:\Temp\`
 
-#### Use MemProcFS to analyze the remote system (analysis locally, memory acquisition from remote system):
-* `memprocfs.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com`
+#### Use MemProcFS to analyze the remote system (analysis locally, memory acquisition from remote system) Authenticate using NTLM:
+* `memprocfs.exe -device pmem -remote rpc://ntlm:infected.evilcorp.com`
 
-#### Use MemProcFS to analyze the remote system (both analysis and memory acquisition on the remote system):
-* `memprocfs.exe -device pmem -remote rpc://infected$@evilcorp.com:infected.evilcorp.com` -remotefs`
+#### Use MemProcFS to analyze the remote system on a non-domain joined computer. NTLM authentication. Username/Password prompt:
+* `memprocfs.exe -device pmem -remote rpc://ntlm:infected.local:logon`
+
+#### Use MemProcFS Remoting to analyze the remote system (analysis and memory acquisition on the remote system). Connect over SMB port 445.
+* `memprocfs.exe -device pmem -remote smb://infected$@evilcorp.com:infected.evilcorp.com -remotefs`
