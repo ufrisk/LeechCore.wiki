@@ -9,7 +9,7 @@ Facts in short:
  - Acquires memory in **read/write** mode.
  - Acquired memory is assumed to be **volatile**.
 
-The QEMU plugin is contributed by Mathieu Renard - www.h2lab.org - [@H2lab_org](https://twitter.com/H2lab_org). The QEMU plugin is available as a separate plugin in the [LeechCore-plugins repository](https://github.com/ufrisk/LeechCore-plugins#leechcore_device_qemu).
+The QEMU plugin is contributed by Mathieu Renard - www.h2lab.org - [@H2lab_org](https://twitter.com/H2lab_org). The QEMU plugin is available as a separate plugin in the [LeechCore-plugins repository](https://github.com/ufrisk/LeechCore-plugins#leechcore_device_qemu). The QEMU plugin is pre-packaged in Linux x64 release builds of LeechCore, PCILeech and MemProcFS by default.
 
 ***
 
