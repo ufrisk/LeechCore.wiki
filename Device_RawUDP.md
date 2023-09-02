@@ -9,6 +9,8 @@ Facts in short:
 
 **NB!** The RawUDP protocol sends data and commands to the FPGA over an **unencrypted insecure** connection. Do not connect to a network without appropriate firewalls!
 
+**NB!** UDP is a lossy best-effort protocol. If there are issues with data corruption or things not working at all try to connect using a dedicated connection or using the same switch.
+
 **The RawUDP protocol uses port** `28474`. The FPGA device, such as the NeTV2, will first attempt to acquire a DHCP address and if it fail fall back to a pre-defined static IPv4 address. Please see the [PCILeech-FPGA](https://github.com/ufrisk/pcileech-fpga) project for information about supported devices.
 
 ***
