@@ -1,6 +1,6 @@
 ## Memory Acquisition Method: Hyper-V Saved State
 
-The LeechCore library supports reading memory from Hyper-V saved state files (VMRS).
+The MemProcFS/PCILeech/LeechCore supports reading memory from Hyper-V saved state files (VMRS).
 
 Facts in short:
  - Is supported on **64-bit Windows**.
@@ -10,16 +10,12 @@ Facts in short:
 
 ***
 
+
+
 ### Connection string:
-**LeechCore API:**
-
-Please specify the acquisition device type and the path to the save file in `LC_CONFIG.szDevice` when calling `LcCreate`.
-
-Example: `HvSavedState://<path_to_savefile\savefile.vmrs`.
-
 **PCILeech / MemProcFS:**
 
-Please specify the device type in the `-device` option.
+Specify the device type in the `-device` option.
 
 Example:
 
@@ -27,8 +23,20 @@ Example:
 
 ***
 
+
+
 ### Requirements:
+Depends on the `vmsavedstatedumpprovider.dll` library from Microsoft. The library exists in the most recent Windows SDK.
 
-Requires the external plugin leechcore_device_hvsavedstate from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_device_hvsavedstate.dll` alongside `leechcore.dll`. This plugin is pre-packaged together with the binary release distribution of LeechCore.
+The `vmsavedstatedumpprovider.dll` file is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.<buildnr>.0\x64\vmsavedstatedumpprovider.dll`. This should be copied to the folder of MemProcFS or PCILeech if the Windows Kit is not installed on the local computer.
 
-Also depends on the `vmsavedstatedumpprovider.dll` library. It must be placed in the same folder as the LeechCore. The library exists in the most recent Windows SDK and is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.<buildnr>.0\x64\vmsavedstatedumpprovider.dll`.
+
+
+### Dumping memory from Hyper-V:
+To ease memory dumping the [`dump_vm.ps1`](resources/dump_vm.ps1) powershell script is provided for convenience. The script should be run as administrator on the Hyper-V host. It allows to dump memory of an active running VM without suspending or pausing it. It may optionally also allows copying of the page file pagefile.sys.
+
+<p align="center"><img src="resources/hvsavedstate_hyperv_dumpvm.png"/></p>
+
+It is then possible to use the dumped .vmrs file together with MemProcFS. In the below screenshot the dumped pagefile.sys is also used to increase the quality of the memory analysis results.
+
+<p align="center"><img src="resources/hvsavedstate_memprocfs_mount.png"/></p>

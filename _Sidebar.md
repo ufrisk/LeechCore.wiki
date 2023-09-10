@@ -14,7 +14,6 @@
 - **[HW: FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)**
   - [DMA on AMD/<br>Thunderbolt](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt)
 - **[HW: FPGA/RawUDP](https://github.com/ufrisk/LeechCore/wiki/Device_RawUDP)**
-- **[HW: SP605TCP](https://github.com/ufrisk/LeechCore/wiki/Device_SP605TCP)**
 - **[HW: iLO/RawTCP](https://github.com/ufrisk/LeechCore/wiki/Device_RawTCP)**
 - **[Hyper-V Saved State](https://github.com/ufrisk/LeechCore/wiki/Device_HyperV_SavedState)**
 - **[TotalMeltdown](https://github.com/ufrisk/LeechCore/wiki/Device_Totalmeltdown)**
