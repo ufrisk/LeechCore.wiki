@@ -42,9 +42,11 @@ Please specify the device type in the `-device` option to PCIleech/MemProcFS.
 
 ### Requirements:
 
-No special requirements. If running as a user (not as root) the user must have read/write access to shared memory device under `/dev/shm/` and the QMP socket.
+The LeechCore plugin `leechcore_device_qemu.so` from the [LeechCore-plugins repository](https://github.com/ufrisk/LeechCore-plugins#leechcore_device_qemu) should reside in the same directory as `leechcore.so`. The QEMU plugin is pre-packaged in Linux x64 release builds of LeechCore, PCILeech and MemProcFS by default.
 
-The QMP socket is optional - but strongly recommended. If not used an alternative is to use a manual memory map (given by the command line option -memmap). For information about how to retrieve the manual memory map from the VM please see [LeechCore wiki)(https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt) about how to use Sysinternals RAMMap from Microsoft to do this.
+If running as a user (not as root) the user must have read/write access to shared memory device under `/dev/shm/` and the QMP socket.
+
+The QMP socket is optional - but strongly recommended. If not used an alternative is to use a manual memory map (given by the command line option -memmap). For information about how to retrieve the manual memory map from the VM please see [LeechCore wiki](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt) about how to use Sysinternals RAMMap from Microsoft to do this.
 
 ***
 
