@@ -65,7 +65,7 @@ PCILeech has also been run against the live memory (simultaneously as MemProcFS 
 
 ### Configuring QEMU VM on Ubuntu:
 
-Below is a short guide how to configure the QEMU VM on Ubuntu 22.04. In addition to this one may have to download and install libssl1.1 on Ubuntu 22.04 to get PCILeech/MemProcFS to run.
+Below is a short guide how to configure the QEMU VM on Ubuntu 22.04.
 
 #### Editing VM XML config in virt-manager:
 If using virt-manager edit the VM domain XML config to create the shared memory device used and optionally also the QMP socket (for reading the VM physical memory map). XML editing may have to first be enabled in virt-manager menu `Edit>Preferences>General Enable XML editing`.

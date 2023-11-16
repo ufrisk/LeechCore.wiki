@@ -28,7 +28,7 @@ Example: `RAWUDP://ip=192.168.0.222`
 
 `ip=` The IPv4 address or host name to connect to.
 
-(please see [FPGA device](https://github.com/ufrisk/LeechCore-dev/wiki/Device_FPGA) for additional options).
+(please see [FPGA device](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA) for additional options).
 
 **PCILeech / MemProcFS:**
 
