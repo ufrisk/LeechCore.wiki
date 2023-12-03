@@ -15,20 +15,21 @@ Facts in short:
 ### Connection string:
 **PCILeech / MemProcFS:**
 
-Specify the device type in the `-device` option.
+Specify the device type in the `-device` option. If the saved state have the file type `.VMRS` the device type `HvSavedState://` is not required.
 
-Example:
+Examples:
+* `-device "C:\VM\Virtual Machines\E3F3756F-1116-41F6-AFC5-5AB7AC46C4D2.vmrs"`
 
-`-device "HvSavedState://C:\VM\Virtual Machines\E3F3756F-1116-41F6-AFC5-5AB7AC46C4D2.vmrs"`
+* `-device "HvSavedState://C:\VM\Virtual Machines\E3F3756F-1116-41F6-AFC5-5AB7AC46C4D2.vmrs"`
 
 ***
 
 
 
 ### Requirements:
-Depends on the `vmsavedstatedumpprovider.dll` library from Microsoft. The library exists in the most recent Windows SDK.
+Depends on the most recent Windows SDK. The Windows SDK is auto-detected if installed on the computer.
 
-The `vmsavedstatedumpprovider.dll` file is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.<buildnr>.0\x64\vmsavedstatedumpprovider.dll`. This should be copied to the folder of MemProcFS or PCILeech if the Windows Kit is not installed on the local computer.
+If the Windows SDK is not installed on the computer or is installed in a non-default path the file `vmsavedstatedumpprovider.dll` should be copied to the the folder of MemProcFS or PCILeech. The `vmsavedstatedumpprovider.dll` file is usually found in the location: `C:\Program Files (x86)\Windows Kits\10\bin\10.0.<buildnr>.0\x64\vmsavedstatedumpprovider.dll`.
 
 
 
