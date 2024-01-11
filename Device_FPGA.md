@@ -78,7 +78,7 @@ Requires the FPGA hardware which is connected to the target computer over PCIe a
 #### Windows:
 FTDI drivers have to be installed if FPGA is used on Windows.
 
-Download the 64-bit [`FTD3XX.dll`](https://www.ftdichip.com/Drivers/D3XX/FTD3XXLibrary_v1.3.0.4.zip) from FTDI and place it alongside `leechcore.dll`.
+Download the 64-bit [`FTD3XX.dll`](https://ftdichip.com/wp-content/uploads/2023/11/FTD3XXLibrary_v1.3.0.8.zip) from FTDI and place it alongside `leechcore.dll`.
 
 If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
 
