@@ -12,6 +12,7 @@
 - **[EXISTING](https://github.com/ufrisk/LeechCore/wiki/Device_Existing)**
 - **[HW: USB3380](https://github.com/ufrisk/LeechCore/wiki/Device_USB3380)**
 - **[HW: FPGA](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA)**
+  - [DMA not working](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_DMA_Not_Working)
   - [DMA on AMD/<br>Thunderbolt](https://github.com/ufrisk/LeechCore/wiki/Device_FPGA_AMD_Thunderbolt)
 - **[HW: FPGA/RawUDP](https://github.com/ufrisk/LeechCore/wiki/Device_RawUDP)**
 - **[HW: iLO/RawTCP](https://github.com/ufrisk/LeechCore/wiki/Device_RawTCP)**
