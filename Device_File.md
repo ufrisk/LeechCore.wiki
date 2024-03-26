@@ -11,6 +11,7 @@ Facts in short:
 The currently supported formats are:
 - Raw Memory Dump File.
 - Full Microsoft Crash Dump File.
+- Windows Hibernation File (hiberfil.sys, Win10+).
 - Full ELF Core Dump.
 - LiME v1 Dump File.
 - VMware memory save file.
