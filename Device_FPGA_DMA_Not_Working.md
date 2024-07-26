@@ -70,7 +70,15 @@ If the DMA isn't working at all when running the command:
 
 `pcileech.exe -device fpga -v display -min 0x1000`
 
-This may be due to Anti-DMA protections by Windows.
+If the above command does not work try:
+
+`pcileech.exe -device fpga -v -vvv display -min 0x1000`
+
+or
+
+`pcileech.exe -device fpga://algo=1 -v -vvv display -min 0x1000`
+
+If none of the above commands work it may be due to Anti-DMA protections by Windows.
 
 In BIOS/UEFI settings disable VT-d / IOMMU etc. If running via a Thunderbolt eGPU enclosure or similar Thunderbolt security level must also be set to Legacy/None/etc.
 
