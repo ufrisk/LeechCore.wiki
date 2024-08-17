@@ -224,3 +224,9 @@ After Apparmor have been configured restart the libvirt service by running:
 ```
 systemctl restart libvirtd.service
 ```
+
+
+
+## Alternative method:
+
+The method described in this wiki entry uses QEMU shared memory to access QEMU guest memory directly. There is an alternative method which uses an emulated QEMU PCIe device to access memory via QEMU virtualized PCIe DMA. This wiki entry does not describe this alternative method. More information are however available in the [LeechCore plugin repo - leechcore_device_qemu_pcileech](https://github.com/ufrisk/LeechCore-plugins?tab=readme-ov-file#leechcore_device_qemupcileech).
