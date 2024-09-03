@@ -31,6 +31,6 @@ Examples:
 
 ### Requirements:
 
-Depends on the pmem driver: `winpmem_x64.sys` (or corresponding 32-bit versions if required). Please download winpmem from the [WinPmem](https://github.com/Velocidex/WinPmem) Github repo. Copy the [signed driver file](https://github.com/Velocidex/WinPmem/raw/master/kernel/binaries/winpmem_x64.sys).
+Depends on the pmem driver: `winpmem_x64.sys` (or corresponding 32-bit versions if required). Please download winpmem from the [WinPmem](https://github.com/Velocidex/WinPmem) Github repo. Copy the [signed driver file](https://github.com/Velocidex/WinPmem/raw/master/src/binaries/winpmem_x64.sys).
 
 The driver file must be placed on a local fixed drive - such as `C:` in order for it to be able to be used.
