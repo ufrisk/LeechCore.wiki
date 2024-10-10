@@ -10,9 +10,11 @@ Facts in short:
 
 The remote functionality allows a LeechCore library to connect to a remote LeechCore library running inside a LeechAgent. All supported memory acquisition methods may be used remotely if the target system supports them and dependencies are met.
 
-The connection takes place over mutually authenticated encrypted RPC secured by kerberos by default.
+The connection takes place over mutually authenticated encrypted RPC secured by kerberos (port `tcp/28475` by default. See the [LeechAgent installation information](https://github.com/ufrisk/LeechCore/wiki/LeechAgent_Install). The connection also supports transport over SMB `tcp/445`.
 
 If not running in an Active Directory domain security including authentication may be disabled by the user by specifying `-insecure`.
+
+If not running in an Active Directory domain or when targeting a local administrator account a remote connection can be made over SMB using NTLM with a custom password prompt (less secure than the standard, but more secure than `-insecure`).
 
 Compression of data is not enabled if any of the systems (client or server) is a Windows 7 system. Compression will automatically be disabled due to lack of support.
 
@@ -34,6 +36,10 @@ Examples:
 `-remote rpc://insecure:ad-test.ad.example.org`
 
 `-remote "rpc://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org"`
+
+`-remote "smb://ad-test$@AD.EXAMPLE.ORG:ad-test.ad.example.org"`
+
+`-remote smb://ntlm:standalone-server.example.org:logon`
 
 ***
 
