@@ -3,14 +3,13 @@
 The LeechCore library supports reading **live VMWare Workstation Guest VM** memory from the host at very high speeds.
 
 Facts in short:
- - Tested on VMWare workstation 16.
+ - Tested on VMWare workstation 15.5 and above.
  - VMs with TPM/SecureBoot enabled are **not** supported.
  - Must be started in elevated admin command prompt.
+ - Supported only on Windows. Both VMWare and LeechCore must be 64-bit.
  - Acquires memory in **read/write** mode.
  - Acquired memory is assumed to be **volatile**.
 
-
-**<p align="center">An introduction demo is available on YouTube:<br><a href="https://www.youtube.com/watch?v=oHn8PB8dv6c" alt="Demo of Live VM memory introspection with MemProcFS and PCILeech" target="_new"><img src="http://img.youtube.com/vi/oHn8PB8dv6c/0.jpg" height="350"/>**
 
 
 ***
