@@ -88,3 +88,9 @@ Requires the driver leechcore_ft601_driver_linux from the [LeechCore-plugins](ht
  driver will automatically attempt to locate the kernel driver before using libusb.
 
 If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
+
+
+#### macOS:
+Requires the driver leechcore_ft601_driver_macos from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_ft601_driver_macos.dylib` alongside `leechcore.dylib` as well as the driver `libftd3xx.dylib` from ftdichip.com. This driver is pre-packaged together with the binary release distribution of LeechCore.
+
+:warning: ZDMA thunderbolt devices are not supported on macOS.
