@@ -1,8 +1,8 @@
 ## Installing the LeechAgent service
 
-> :warning: **LeechAgent is only available on Windows**. It is not possible to either install **nor connect** to an installed LeechAgent from Linux.
+> :warning: **The entry is about installing LeechAgent on Windows**. The LeechAgent exists for Linux as well, but have to be installed manually. Check out the [LeechAgent overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent) for general information about both Windows and Linux agents.
 
-This wiki entry is about installing the LeechAgent as a service on a remote or local computer. For general information about the LeechAgent check out the [wiki entry](https://github.com/ufrisk/LeechCore/wiki/LeechAgent) about the LeechAgent or the general project [README](https://github.com/ufrisk/LeechCore).
+This wiki entry is about installing the Windows version of the LeechAgent as a service on a remote or local computer. For general information about the LeechAgent check out the [wiki entry](https://github.com/ufrisk/LeechCore/wiki/LeechAgent) about the LeechAgent or the general project [README](https://github.com/ufrisk/LeechCore).
 
 The video below shows the process of installing the LeechAgent to a remote computer, connecting to it with MemProcFS to analyze and dump the memory while also connecting to it in parallel with PCILecch to submit a Python memory analysis script that make use of the [MemProcFS API](https://github.com/ufrisk/MemProcFS/wiki/API_Python) to analyze the remote CPU page tables for rwx-sections.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-anim.gif"/></p>
@@ -13,6 +13,19 @@ The video below shows the process of installing the LeechAgent to a remote compu
 The LeechAgent supports both 32-bit and 64-bit Windows systems. The 64-bit LeechAgent is strongly recommended!
 
 The LeechAgent may be downloaded from the [LeechCore repository on Github](https://github.com/ufrisk/LeechCore/releases/latest). For ease of use the WinPMEM memory acquisition driver and remote MemProcFS are included from the start in the release download.
+
+
+
+### gRPC mTLS support:
+This section is only relevant if gRPC should be enabled in addition to MS-RPC which is enabled by default.
+
+The LeechAgent optionally supports gRPC with mTLS certificate based authentication. gRPC is not enabled by default and will have to be manually enabled. gRPC allows for clients on Linux and macOS to connect using mTLS certificate based authentication. For all command line arguments see the [LeechAgent overview](https://github.com/ufrisk/LeechCore/wiki/LeechAgent)
+
+1. Ensure the file `libleechgrpc.dll` is alongside `leechagent.exe`. It's packaged by default.
+2. Create the file `leechagent_config.txt` in the folder of `leechagent.exe`. `leechagent_config.txt` will contain command line arguments for LeechAgent necessary to start LeechAgent in gRPC mode.
+3. In the file `leechagent_config.txt` add:<br>
+> `-grpc -grpc-tls-p12 <tls_server_cert_p12_pfx_file> -grpc-tls-p12-password <p12_password> -grpc-client-ca <client_cert_ca_file>`
+4. Start or install LeechAgent as normal.
 
 
 
@@ -29,7 +42,7 @@ The LeechAgent may be downloaded from the [LeechCore repository on Github](https
 * **Firewall openings - Installation** - access to the service control manager (SCM) and file sharing is required for remote installation/uninstallation only. Please find example openings in the image below:
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-fwinstall.png"/></p>
 
-* **Firewall openings** - Using: Access to the LeechAgent `tcp/445` or `tcp/28473` is required. Please find an example opening of `tcp/28473` in the image below. Note that if you connect over SMB - `tcp/445` this firewall opening is not required.
+* **Firewall openings** - Using: Access to the LeechAgent `tcp/445` (smb), `tcp/28473` (rpc) or `tcp/28474` (gRPC) is required. Please find an example opening of `tcp/28473` in the image below. Note that if you connect over SMB - `tcp/445` this firewall opening is not required.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/ufrisk/LeechCore/resources/agent-fw.png"/></p>
 
 
