@@ -21,31 +21,34 @@ Please specify the acquisition device type (and optionally additional configurat
 
 **Options:**
 
-`ft2232h=1` Use `FT2232H` and `FTD2XX.DLL` for USB2 connection (instead of default `FT601/FTD3XX.DLL`).
+* `ft2232h=1` Use `FT2232H` and `FTD2XX.DLL` for USB2 connection (instead of default `FT601/FTD3XX.DLL`).
 
-`pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
+* `ft601=1` Use `FT601` and `FTD3XX.DLL`/`FTD3XXWU.DLL` FT601 USB3 connectivity. This parameter is useful when another device, such as a ZDMA, exists in the same system.
 
-`pcienotconnected=` PCIe connection requirement: 0 = PCIe connection required (default); 1 = PCIe connection not required.
+* `pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
 
-`devindex=` device index to open (if multiple devices exist on system).
+* `pcienotconnected=` PCIe connection requirement: 0 = PCIe connection required (default); 1 = PCIe connection not required.
+
+* `devindex=` device index to open (if multiple devices exist on system).
 <br>The devindex parameter is only supported on Windows. It's ignored on Linux.
 
-`devreload=` Reload bitstream / restart device: 0 = no reload (default); 1 = reload.
+* `devreload=` Reload bitstream / restart device: 0 = no reload (default); 1 = reload.
 <br>May sometimes unfreeze the device on AC701/ScreamerM2 devices on v4.6+ bitstreams.
 
-`readsize=` max chunk read size in bytes, multiple of page (default depends on FPGA device).
+* `readsize=` max chunk read size in bytes, multiple of page (default depends on FPGA device).
 
-`readretry=` number of read retries on read fail.
+* `readretry=` number of read retries on read fail.
 
-`tmread=` Read delay in uS (default depends on FPGA device); applies to old algorithm only.
+* `tmread=` Read delay in uS (default depends on FPGA device); applies to old algorithm only.
 
-`tmwrite=` Write delay in uS (default depends on FPGA device).
+* `tmwrite=` Write delay in uS (default depends on FPGA device).
 
-`tmprobe=` Probe delay in uS (default depends on FPGA device).
+* `tmprobe=` Probe delay in uS (default depends on FPGA device).
 
-`bdf=` Override device id. Example: `bdf=0x0400` sets device id to `04:00.0` regardless of actual device id.
+* `bdf=` Override device id. Example: `bdf=0x0400` sets device id to `04:00.0` regardless of actual device id.
 
-`algo=` read algorithm as per below.
+* `algo=` read algorithm as per below.
+
 | # | algorithm description       |
 | - | --------------------------- |
 | 0 | async normal read (default) |
