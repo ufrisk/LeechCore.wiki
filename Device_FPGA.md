@@ -47,6 +47,8 @@ Please specify the acquisition device type (and optionally additional configurat
 
 * `bdf=` Override device id. Example: `bdf=0x0400` sets device id to `04:00.0` regardless of actual device id.
 
+* `ats=` Override PCIe TLP AT field. 0 = Untranslated/Default, 2 = Translated (`ats=2`).
+
 * `algo=` read algorithm as per below.
 
 | # | algorithm description       |
