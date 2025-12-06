@@ -30,13 +30,15 @@ Please specify the acquisition device type in `LC_CONFIG.szDevice` when calling 
 
 **Options:**
 
-`id=<vm id number>` - use specific vm id number instead of asking at startup (if multiple VMs are running).
+**`id=<vm id number>`** - use specific vm id number instead of asking at startup (if multiple VMs are running).
 
-`listvm` - list the virtual machines and their ids.
+**`listvm`** - list the virtual machines and their ids.
 
-`unix` - treat the VM as a non-windows machine skipping some checks resulting in faster startup-times.
+**`unix`** - treat the VM as a non-windows machine skipping some checks resulting in faster startup-times.
 
-`nvolatile` - treat the VM memory as static non-volatile memory (same as dump file). Not recommended for MemProcFS since memory is likely to start to drift and background refreshes will be disabled.
+**`nvolatile`** - treat the VM memory as static non-volatile memory (same as dump file). Not recommended for MemProcFS since memory is likely to start to drift and background refreshes will be disabled.
+
+⚠️ API users: When using the LeechCore/MemProcFS API together with `hvmm` it is strongly recommended to make use of the `id` parameter. Not doing so will result in the application asking for which VM to connect to, which may not be the intended behavior, or may fail in managed environments such as C#.
 
 **PCILeech / MemProcFS:**
 
