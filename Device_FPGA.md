@@ -17,7 +17,7 @@ If having issues with DMA not working fully on AMD or Thunderbolt please check o
 
 Please specify the acquisition device type (and optionally additional configuration options) `LEECHCORE_CONFIG.szDevice` when calling `LeechCore_Open`. Most configuration options should ideally never be used and only exists for debugging purposes. Examples:
 `FPGA`
-`FPGA://pciegen=1,tmread=500,tmwrite=200,deviceindex=2`.
+`FPGA://pciegen=1,tmread=500,tmwrite=200,devindex=2`.
 
 **Options:**
 
@@ -83,14 +83,13 @@ Requires the FPGA hardware which is connected to the target computer over PCIe a
 #### Windows:
 FTDI drivers have to be installed if FPGA is used on Windows.
 
-Download the 64-bit [`FTD3XX.dll`](https://ftdichip.com/wp-content/uploads/2023/11/FTD3XXLibrary_v1.3.0.8.zip) from FTDI and place it alongside `leechcore.dll`.
+Download the 64-bit [`FTD3XX.dll`](https://ftdichip.com/wp-content/uploads/2024/06/FTD3XXLibrary_1.3.0.10.zip) from FTDI and place it alongside `leechcore.dll`. Often the kernel driver is installed automatically, but if they are not download the [FT601 Kernel Driver](https://ftdichip.com/wp-content/uploads/2024/06/FTD3XXDriver_WHQLCertified_v1.3.0.10.zip) as well.
 
 If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
 
 
 #### Linux:
-Requires the driver leechcore_ft601_driver_linux from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_ft601_driver_linux.so` alongside `leechcore.so`. This driver is pre-packaged together with the binary release distribution of LeechCore. Also requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required) alternatively a [Kernel Driver](https://github.com/lambdaconcept/ft60x_driver) provided by LambdaConcept. The leechcore_ft601_driver_linux 
- driver will automatically attempt to locate the kernel driver before using libusb.
+Requires the driver leechcore_ft601_driver_linux from the [LeechCore-plugins](https://github.com/ufrisk/LeechCore-plugins) project. Place `leechcore_ft601_driver_linux.so` alongside `leechcore.so`. This driver is pre-packaged together with the binary release distribution of LeechCore. Also requires libusb (`apt-get install libusb-1.0-0`) and access to the usb device (permission change or run as root may be required).
 
 If using the FT2232H instead of the FT601 please download [D2XX drivers from ftdichip](https://ftdichip.com/drivers/d2xx-drivers/).
 

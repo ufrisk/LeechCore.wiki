@@ -1,6 +1,6 @@
 ## Memory Acquisition Method: LiveCloudKd
 
-The LeechCore library with LiveCoudKd additions supports reading **live Hyper-V Guest VM** memory **from the Hyper-V host** at very high speeds.
+The LeechCore library with LiveCloudKd additions supports reading **live Hyper-V Guest VM** memory **from the Hyper-V host** at very high speeds.
 
 Facts in short:
  - Is supported on 64-bit Windows Hyper-V host.
@@ -9,7 +9,7 @@ Facts in short:
  - Have additional requirements (separate download).
  - Externally contributed plugin by Arthur Khudyaev - [@gerhart_x](https://twitter.com/gerhart_x).
 
-The LeechCore/PCILeech/MemProcFS process must be started in elevated administrator mode for LiveCoudKd to be able to capture live memory from Hyper-V guests if running in local (non remote) mode.
+The LeechCore/PCILeech/MemProcFS process must be started in elevated administrator mode for LiveCloudKd to be able to capture live memory from Hyper-V guests if running in local (non remote) mode.
 
 If LiveCloudKd does not work on first attempt please try to disable dynamic memory on the virtual machine and retry.
 
