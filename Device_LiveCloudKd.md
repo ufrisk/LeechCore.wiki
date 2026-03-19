@@ -73,7 +73,9 @@ Please note that the slow copying speed (179MB/s) in the below example is relate
 Thanks to Arthur Khudyaev - [@gerhart_x](https://twitter.com/gerhart_x) for making this possible.
 LiveCloudKd: https://github.com/gerhart01/LiveCloudKd
 
-LiveCloudKd is stable and well tested on various Hyper-V hosts, such as Windows Server 2019 and 2022.
+LiveCloudKd is stable and well tested on various Hyper-V hosts, such as Windows Server 2019, 2022 and 2025.
+
+Additionally, the Hyper-V Virtual Machine plugin for MemProcFS has been tested on Windows Server vNext, build 29550 as well as Windows 11 Preview, build 29531.
 
 LiveCloudKd is supported by LeechCore/PCILeech/MemProcFS an external plugin and is not directly related LeechCore/PCILeech/MemProcFS.
 
