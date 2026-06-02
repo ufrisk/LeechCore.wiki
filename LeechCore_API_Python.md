@@ -168,7 +168,7 @@ lc = leechcorepyc.LeechCore('hvmm://id=3', 'rpc://hv2@contoso.com:hv2.contoso.co
 
 
 ## Example Read/Write Physical Memory:
-The below examples will assume a LeechCore object have already been initialized as `x`.
+The below examples will assume a LeechCore object have already been initialized as `lc`.
 
 Not all memory is writable. FPGA DMA and Hyper-V LiveCloudKd is writable while files are read-only.
 ```Python
