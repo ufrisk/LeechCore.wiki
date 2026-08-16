@@ -25,6 +25,8 @@ Please specify the acquisition device type (and optionally additional configurat
 
 * `ft601=1` Use `FT601` and `FTD3XX.DLL`/`FTD3XXWU.DLL` FT601 USB3 connectivity. This parameter is useful when another device, such as a ZDMA, exists in the same system.
 
+* `performance=1` LeechCore since v2.23 implements an adaptive polling scheme which may degrade the performance of the connection if multiple read errors are encountered to increase stability. Disable this behavior to always prioritize max performance by setting `performance=1`. This setting is only recommended if there are issues.
+
 * `pciegen=` PCIe generation - 2 (default) or 1 (PCIe gen1).
 
 * `pcienotconnected=` PCIe connection requirement: 0 = PCIe connection required (default); 1 = PCIe connection not required.
